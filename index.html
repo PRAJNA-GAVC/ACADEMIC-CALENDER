@@ -1,9 +1,3997 @@
+
+Conversation with Gemini
+Yesterday at 23:50
+I'll give you the code for a sad list, okay? Remember, in this, we are planning to use this for GitHub. I'm not going to publish it anymore on that thing. I will give you the code. Wait for me to give you the full code, and then I will tell you what I want from you, okay?
+
+Sounds good! Go ahead and paste the full code whenever you're ready. I'll wait until you've shared it all and let me know what you'd like to do with it for GitHub.
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<base target="_top">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>GAVC TVM Hub | Rasa Formulation Search</title>
+
+<style>
+
+:root {
+
+--ink:#392f27;
+
+--muted:#88796b;
+
+--paper:#fbf7f0;
+
+--line:#e8ddce;
+
+--accent:#98734f;
+
+--accent-dark:#795a3d;
+
+--lav:#f1e7d8;
+
+--shadow:0 14px 38px #604b3210;
+
+color-scheme:light;
+
+}
+
+*, *::before, *::after { box-sizing:border-box; }
+
+html,body {
+
+margin:0;
+
+min-height:100%;
+
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Devanagari",sans-serif;
+
+color:var(--ink);
+
+background:#f3ede3;
+
+-webkit-text-size-adjust:100%;
+
+overflow-x:hidden;
+
+}
+
+body { min-height:100dvh; }
+
+.app {
+
+min-height:100dvh;
+
+padding:
+
+max(16px, env(safe-area-inset-top))
+
+max(16px, env(safe-area-inset-right))
+
+max(24px, env(safe-area-inset-bottom))
+
+max(16px, env(safe-area-inset-left));
+
+background:
+
+radial-gradient(ellipse at 12% 0%,#efe4d2 0,transparent 34%),
+
+radial-gradient(ellipse at 100% 100%,#f3e5d6 0,transparent 28%),
+
+#f5f0e7;
+
+}
+
+.shell { width:100%; max-width:920px; margin:0 auto; }
+
+.masthead { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+
+.brand {
+
+display:flex;
+
+align-items:center;
+
+color:var(--accent-dark);
+
+font-size:11px;
+
+font-weight:800;
+
+letter-spacing:.19em;
+
+text-transform:uppercase;
+
+}
+
+.eyebrow {
+
+color:#8b704f;
+
+text-transform:uppercase;
+
+font-size:10px;
+
+letter-spacing:.2em;
+
+font-weight:700;
+
+}
+
+h1 {
+
+margin:6px 0 14px;
+
+font:500 clamp(28px,6.5vw,46px)/1.08 Georgia,"Times New Roman",serif;
+
+letter-spacing:-.03em;
+
+overflow-wrap:anywhere;
+
+}
+
+.search-card,.item-card {
+
+border:1px solid #ffffffd9;
+
+background:#fffdf8e8;
+
+backdrop-filter:blur(12px);
+
+-webkit-backdrop-filter:blur(12px);
+
+border-radius:22px;
+
+box-shadow:var(--shadow);
+
+}
+
+.search-card { position:relative; z-index:3; padding:16px; }
+
+.search-row { display:flex; gap:9px; align-items:center; }
+
+.search-input {
+
+flex:1;
+
+min-width:0;
+
+height:50px;
+
+padding:0 16px;
+
+border:1px solid var(--line);
+
+border-radius:999px;
+
+color:var(--ink);
+
+background:#fffaf2;
+
+font:inherit;
+
+font-size:15px;
+
+-webkit-appearance:none;
+
+}
+
+.search-input::placeholder { color:#a49a8e; }
+
+.search-input:focus { outline:3px solid #e6d5bb; border-color:#cbb394; }
+
+.search-button {
+
+flex:none;
+
+min-width:108px;
+
+height:50px;
+
+padding:0 18px;
+
+border:0;
+
+border-radius:999px;
+
+color:#fff;
+
+background:var(--accent);
+
+font:700 13px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+cursor:pointer;
+
+box-shadow:0 8px 22px #785b3824;
+
+touch-action:manipulation;
+
+}
+
+.search-button:hover { background:var(--accent-dark); }
+
+.search-button:active { transform:scale(0.99); }
+
+.search-button:disabled { opacity:.6; cursor:wait; }
+
+.suggestions {
+
+position:absolute;
+
+top:calc(100% + 6px);
+
+left:0;
+
+right:0;
+
+z-index:20;
+
+display:none;
+
+max-height:min(380px,56dvh);
+
+overflow-y:auto;
+
+-webkit-overflow-scrolling:touch;
+
+padding:6px;
+
+border:1px solid var(--line);
+
+border-radius:16px;
+
+background:#fffdf8;
+
+box-shadow:0 14px 30px #604b321c;
+
+}
+
+.suggestions.open { display:block; }
+
+.suggestion {
+
+display:block;
+
+width:100%;
+
+min-height:48px;
+
+padding:10px 14px;
+
+border:0;
+
+border-radius:11px;
+
+color:var(--ink);
+
+background:transparent;
+
+text-align:left;
+
+cursor:pointer;
+
+touch-action:manipulation;
+
+}
+
+.suggestion:hover,.suggestion.active { background:var(--lav); }
+
+.suggestion-name { display:block; font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+
+.suggestion-sub {
+
+display:block;
+
+margin-top:3px;
+
+color:var(--muted);
+
+font-size:12px;
+
+line-height:1.4;
+
+overflow-wrap:anywhere;
+
+}
+
+.suggestion-tag {
+
+display:inline-block;
+
+margin-top:5px;
+
+margin-right:4px;
+
+padding:2px 8px;
+
+border-radius:999px;
+
+background:var(--lav);
+
+color:var(--accent-dark);
+
+font-size:10px;
+
+font-weight:700;
+
+letter-spacing:.04em;
+
+text-transform:uppercase;
+
+}
+
+.suggestion-empty { padding:12px 14px; color:var(--muted); font-size:13px; }
+
+.status { min-height:22px; margin:16px 4px 12px; color:#8b8590; font-size:13px; line-height:1.4; }
+
+.results { display:grid; gap:14px; }
+
+.item-card { padding:19px; }
+
+.item-head {
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+gap:12px;
+
+padding-bottom:13px;
+
+border-bottom:1px solid var(--line);
+
+}
+
+.item-head > div:first-child { min-width:0; }
+
+h2 { margin:0; font:500 clamp(20px,4.5vw,23px)/1.25 Georgia,"Times New Roman",serif; letter-spacing:-.02em; overflow-wrap:anywhere; }
+
+.subhead { margin:4px 0 0; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+
+.details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin:15px 0 0; }
+
+.detail { min-width:0; }
+
+dt { color:#8b704f; font-size:10px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; }
+
+dd { margin:4px 0 0; color:#5a545f; font-size:14px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+dd.is-missing { color:#9c9186; font-style:italic; }
+
+.empty {
+
+padding:18px;
+
+border:1px dashed #dfd1bf;
+
+border-radius:16px;
+
+color:var(--muted);
+
+background:#fffdf8c9;
+
+text-align:center;
+
+font-size:13px;
+
+}
+
+
+
+/* Mobile phone ratio framing (keeps tablet/iPad and desktop wide) */
+
+@media (max-width:640px) {
+
+.app {
+
+display:flex;
+
+justify-content:center;
+
+padding:
+
+max(22px, env(safe-area-inset-top))
+
+max(16px, env(safe-area-inset-right))
+
+max(34px, env(safe-area-inset-bottom))
+
+max(16px, env(safe-area-inset-left));
+
+}
+
+.shell {
+
+width:100%;
+
+max-width:430px;
+
+}
+
+.masthead { margin-bottom:16px; }
+
+h1 {
+
+font-size:32px;
+
+line-height:1.12;
+
+margin-bottom:14px;
+
+}
+
+.search-card { padding:12px; border-radius:18px; }
+
+.search-row { gap:8px; }
+
+.search-input { height:46px; padding:0 14px; font-size:16px; }
+
+.search-button { min-width:84px; height:46px; padding:0 14px; font-size:13px; }
+
+.suggestions { max-height:46dvh; border-radius:16px; }
+
+.details { grid-template-columns:1fr; gap:12px; }
+
+.detail { padding-bottom:10px; border-bottom:1px solid #f2e9dc; }
+
+.detail:last-child { padding-bottom:0; border-bottom:0; }
+
+.item-card { padding:16px; border-radius:18px; }
+
+}
+
+
+
+@media (max-width:360px) {
+
+.search-row { flex-direction:column; align-items:stretch; }
+
+.search-button { width:100%; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<main class="shell">
+
+<header class="masthead">
+
+<div class="brand">GAVC TVM ACADEMIC GROUP</div>
+
+</header>
+
+
+
+<section aria-labelledby="pageTitle">
+
+<div class="eyebrow">Rasa Shastra reference</div>
+
+<h1 id="pageTitle">Rasa Formulation Search</h1>
+
+</section>
+
+
+
+<section class="search-card" aria-label="Search Rasa formulations">
+
+<form id="searchForm" autocomplete="off">
+
+<div class="search-row">
+
+<input id="query" class="search-input" type="search" enterkeyhint="search" role="combobox" aria-label="Search Rasa records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Search name, varga, chemical/botanical, shodhana, marana, indication, formulation…" required>
+
+<button id="searchButton" class="search-button" type="submit">Search</button>
+
+</div>
+
+<div id="suggestions" class="suggestions" role="listbox" aria-label="Formulation suggestions"></div>
+
+</form>
+
+</section>
+
+
+
+<p id="status" class="status" role="status" aria-live="polite">Loading Rasa records…</p>
+
+<section id="results" class="results" aria-label="Search results"></section>
+
+</main>
+
+</div>
+
+
+
+<script>
+
+const fieldLabels = [
+
+['name', 'Name'],
+
+['specificVarga', 'Specific Varga'],
+
+['varga', 'Varga'],
+
+['chemicalFormula', 'Chemical Formula'],
+
+['botanicalName', 'Botanical / Latin Name'],
+
+['chemicalOrBotanical', 'Chemical / Botanical'],
+
+['acceptableProperties', 'Acceptable Properties'],
+
+['properties', 'Properties'],
+
+['variety', 'Variety'],
+
+['shodhana', 'Shodhana'],
+
+['marana', 'Marana'],
+
+['chemicalConstituents', 'Major Chemical Constituents'],
+
+['constituents', 'Constituents'],
+
+['toxicity', 'Toxicity'],
+
+['antidote', 'Antidote'],
+
+['drugAndWaterProportion', 'Drug & Water Proportion'],
+
+['dosage', 'Dosage'],
+
+['matra', 'Matra'],
+
+['proportionOrDose', 'Proportion / Dose'],
+
+['doshaAndIndication', 'Dosha & Indication'],
+
+['indications', 'Indications'],
+
+['modification', 'Modification'],
+
+['dosageForm', 'Dosage Form of Kalpana'],
+
+['modificationOrForm', 'Modification / Form'],
+
+['examples', 'Examples'],
+
+['formulations', 'Formulations'],
+
+['shloka', 'Shloka'],
+
+['ingredients', 'Ingredients'],
+
+['method', 'Preparation Method'],
+
+['anupana', 'Anupana'],
+
+['sevanaKala', 'Sevana Kala'],
+
+['pathyapathya', 'Pathya & Apathya'],
+
+['researchUpdates', 'Research Updates'],
+
+['notes', 'Notes']
+
+];
+
+
+
+const form = document.getElementById('searchForm');
+
+const input = document.getElementById('query');
+
+const button = document.getElementById('searchButton');
+
+const status = document.getElementById('status');
+
+const results = document.getElementById('results');
+
+const suggestionsBox = document.getElementById('suggestions');
+
+
+
+let records = [];
+
+let suggestions = [];
+
+let activeSuggestion = -1;
+
+
+
+function normalize(value) {
+
+return String(value || '').normalize('NFC').toLocaleLowerCase()
+
+.replace(/[.,;:()\[\]{}\/-]+/g,' ').replace(/\s+/g,' ').trim();
+
+}
+
+
+
+const devConsonants = {
+
+'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+
+'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+
+'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+
+'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+
+};
+
+const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+
+const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+
+
+function transliterateHindi(value) {
+
+const chars = Array.from(String(value || '').normalize('NFC'));
+
+let out = '';
+
+for (let i = 0; i < chars.length; i++) {
+
+const ch = chars[i];
+
+if (Object.prototype.hasOwnProperty.call(devConsonants,ch)) {
+
+out += devConsonants[ch];
+
+if (chars[i + 1] === '्') { i++; continue; }
+
+if (Object.prototype.hasOwnProperty.call(devSigns,chars[i + 1])) { out += devSigns[chars[++i]]; continue; }
+
+if (chars[i + 1] === '़') i++;
+
+out += 'a';
+
+} else if (Object.prototype.hasOwnProperty.call(devVowels,ch)) out += devVowels[ch];
+
+else if (Object.prototype.hasOwnProperty.call(devSigns,ch)) out += devSigns[ch];
+
+else if (ch === 'ं' || ch === 'ँ') out += 'n';
+
+else if (ch === 'ः') out += 'h';
+
+else if (ch === '़' || ch === '्') { /* handled with preceding character */ }
+
+else if (ch === '।' || ch === '॥') out += ' ';
+
+else out += ch;
+
+}
+
+return out;
+
+}
+
+
+
+function expandText(rawValue) {
+
+const str = String(rawValue || '');
+
+const full = transliterateHindi(str).toLocaleLowerCase();
+
+const shortVowels = full.replace(/aa/g,'a').replace(/ii/g,'i').replace(/uu/g,'u');
+
+return normalize([
+
+str,
+
+full,
+
+shortVowels,
+
+full.replace(/v/g,'w'),
+
+shortVowels.replace(/v/g,'w'),
+
+full.replace(/ksh/g,'x'),
+
+shortVowels.replace(/ksh/g,'x')
+
+].join(' '));
+
+}
+
+
+
+function isMissingValue(value) {
+
+if (value === null || value === undefined) return true;
+
+const trimmed = String(value).trim();
+
+if (!trimmed) return true;
+
+const lower = trimmed.toLowerCase();
+
+return (
+
+lower === 'nil' ||
+
+lower === 'null' ||
+
+lower === 'none' ||
+
+lower === 'n/a' ||
+
+lower === 'na' ||
+
+lower === '-' ||
+
+lower === '—' ||
+
+lower === 'not mentioned' ||
+
+lower === 'not mentioned in classical text' ||
+
+lower === 'not explicitly listed in snippet' ||
+
+lower === 'not listed in snippet' ||
+
+lower === 'not specific'
+
+);
+
+}
+
+
+
+function formatDisplayValue(value) {
+
+if (value === null || value === undefined || String(value).trim() === '') {
+
+return { text: 'Not mentioned / Nil', missing: true };
+
+}
+
+const trimmed = String(value).trim();
+
+if (trimmed.toLowerCase() === 'nil') {
+
+return { text: 'Nil', missing: true };
+
+}
+
+return { text: trimmed, missing: isMissingValue(trimmed) };
+
+}
+
+
+
+function getFieldLabel(key) {
+
+const found = fieldLabels.find(function (entry) { return entry[0] === key; });
+
+if (found) return found[1];
+
+return String(key || '')
+
+.replace(/([A-Z])/g, ' $1')
+
+.replace(/^./, function (c) { return c.toUpperCase(); })
+
+.trim();
+
+}
+
+
+
+function getOrderedKeys(item) {
+
+const known = fieldLabels.map(function (entry) { return entry[0]; });
+
+const extra = Object.keys(item || {}).filter(function (key) {
+
+return key !== 'id' && key !== 'type' && known.indexOf(key) === -1;
+
+});
+
+return known.concat(extra);
+
+}
+
+
+
+function valueMatchesTerms(rawValue, terms) {
+
+if (rawValue === null || rawValue === undefined || String(rawValue).trim() === '') return false;
+
+const hay = expandText(rawValue);
+
+return terms.every(function (term) { return hay.includes(term); });
+
+}
+
+
+
+function scoreRecord(item, terms) {
+
+if (!item || typeof item !== 'object' || !terms.length) return null;
+
+
+
+const keys = Object.keys(item).filter(function (key) { return key !== 'type' && key !== 'id'; });
+
+const matchedKeys = keys.filter(function (key) {
+
+return valueMatchesTerms(item[key], terms);
+
+});
+
+
+
+const combined = keys
+
+.map(function (key) { return item[key]; })
+
+.filter(function (val) { return val !== null && val !== undefined && String(val).trim() !== ''; })
+
+.map(expandText)
+
+.join(' ');
+
+
+
+const allMatchCombined = terms.every(function (term) { return combined.includes(term); });
+
+if (!allMatchCombined) return null;
+
+
+
+let rank = 3;
+
+if (matchedKeys.indexOf('name') !== -1) {
+
+rank = 1;
+
+} else if (
+
+matchedKeys.indexOf('specificVarga') !== -1 ||
+
+matchedKeys.indexOf('varga') !== -1 ||
+
+matchedKeys.indexOf('chemicalFormula') !== -1 ||
+
+matchedKeys.indexOf('botanicalName') !== -1 ||
+
+matchedKeys.indexOf('formulations') !== -1
+
+) {
+
+rank = 2;
+
+}
+
+
+
+const matchedLabels = matchedKeys.map(getFieldLabel);
+
+
+
+const previewKey = matchedKeys.find(function (key) { return key !== 'name'; })
+
+|| getOrderedKeys(item).find(function (key) {
+
+return item[key] !== null && item[key] !== undefined && String(item[key]).trim() !== '';
+
+})
+
+|| '';
+
+
+
+let preview = '';
+
+if (previewKey) {
+
+const formattedPreview = formatDisplayValue(item[previewKey]);
+
+const cleanPreview = formattedPreview.text.replace(/\s+/g, ' ').trim();
+
+preview = getFieldLabel(previewKey) + ': ' + (cleanPreview.length > 90 ? cleanPreview.slice(0, 90) + '…' : cleanPreview);
+
+}
+
+
+
+return {
+
+item: item,
+
+rank: rank,
+
+matchedLabels: matchedLabels.length ? matchedLabels : ['Details'],
+
+preview: preview
+
+};
+
+}
+
+
+
+function addText(parent, tagName, value, className, isMissing) {
+
+const node = document.createElement(tagName);
+
+if (className) node.className = className;
+
+if (isMissing) node.classList.add('is-missing');
+
+node.textContent = value;
+
+parent.appendChild(node);
+
+return node;
+
+}
+
+
+
+function closeSuggestions() {
+
+suggestionsBox.classList.remove('open');
+
+suggestionsBox.replaceChildren();
+
+input.setAttribute('aria-expanded','false');
+
+input.removeAttribute('aria-activedescendant');
+
+activeSuggestion = -1;
+
+}
+
+
+
+function showSuggestions() {
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+suggestionsBox.replaceChildren();
+
+suggestions = [];
+
+activeSuggestion = -1;
+
+if (!terms.length || !records.length) { closeSuggestions(); return; }
+
+
+
+const ranked = records
+
+.map(function (item) { return scoreRecord(item, terms); })
+
+.filter(Boolean)
+
+.sort(function (a, b) {
+
+if (a.rank !== b.rank) return a.rank - b.rank;
+
+return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+
+})
+
+.slice(0, 10);
+
+
+
+suggestions = ranked.map(function (entry) { return entry.item; });
+
+
+
+if (!ranked.length) {
+
+const empty = document.createElement('div');
+
+empty.className = 'suggestion-empty';
+
+empty.textContent = 'No matching Rasa record found';
+
+suggestionsBox.appendChild(empty);
+
+} else {
+
+ranked.forEach(function (entry, index) {
+
+const item = entry.item;
+
+const option = document.createElement('button');
+
+option.type = 'button';
+
+option.className = 'suggestion';
+
+option.id = 'rasa-suggestion-' + index;
+
+option.setAttribute('role','option');
+
+option.setAttribute('aria-selected','false');
+
+
+
+const nameEl = document.createElement('span');
+
+nameEl.className = 'suggestion-name';
+
+nameEl.textContent = item.name || item.specificVarga || item.varga || 'Rasa Record';
+
+option.appendChild(nameEl);
+
+
+
+if (entry.preview) {
+
+const subEl = document.createElement('span');
+
+subEl.className = 'suggestion-sub';
+
+subEl.textContent = entry.preview;
+
+option.appendChild(subEl);
+
+}
+
+
+
+entry.matchedLabels.slice(0, 4).forEach(function (label) {
+
+const tagEl = document.createElement('span');
+
+tagEl.className = 'suggestion-tag';
+
+tagEl.textContent = label;
+
+option.appendChild(tagEl);
+
+});
+
+
+
+option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+
+option.addEventListener('click', function () { selectSuggestion(index); });
+
+suggestionsBox.appendChild(option);
+
+});
+
+}
+
+suggestionsBox.classList.add('open');
+
+input.setAttribute('aria-expanded','true');
+
+}
+
+
+
+function setActiveSuggestion(index) {
+
+if (!suggestions.length) return;
+
+activeSuggestion = (index + suggestions.length) % suggestions.length;
+
+Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+
+const active = i === activeSuggestion;
+
+option.classList.toggle('active', active);
+
+option.setAttribute('aria-selected', active ? 'true' : 'false');
+
+});
+
+input.setAttribute('aria-activedescendant','rasa-suggestion-' + activeSuggestion);
+
+}
+
+
+
+function selectSuggestion(index) {
+
+const item = suggestions[index];
+
+if (!item) return;
+
+input.value = item.name || item.formulations || item.specificVarga || item.varga || '';
+
+input.blur();
+
+closeSuggestions();
+
+displayResults([item]);
+
+}
+
+
+
+function displayResults(matches) {
+
+results.replaceChildren();
+
+if (!matches.length) {
+
+status.textContent = 'No matching Rasa record found.';
+
+const empty = document.createElement('div');
+
+empty.className = 'empty';
+
+empty.textContent = 'No record matched that search. Try another term.';
+
+results.appendChild(empty);
+
+return;
+
+}
+
+status.textContent = matches.length === 1 ? '1 record found.' : matches.length + ' records found.';
+
+
+
+matches.forEach(function (item) {
+
+const card = document.createElement('article');
+
+card.className = 'item-card';
+
+
+
+const heading = document.createElement('div');
+
+heading.className = 'item-head';
+
+
+
+const titleWrap = document.createElement('div');
+
+addText(titleWrap, 'h2', item.name || 'Rasa Record');
+
+const subMeta = [
+
+item.specificVarga || item.varga,
+
+item.chemicalFormula || item.botanicalName || item.chemicalOrBotanical
+
+].filter(function (part) { return part && !isMissingValue(part); }).join(' · ');
+
+if (subMeta) {
+
+addText(titleWrap, 'p', subMeta, 'subhead');
+
+}
+
+heading.appendChild(titleWrap);
+
+card.appendChild(heading);
+
+
+
+const details = document.createElement('dl');
+
+details.className = 'details';
+
+
+
+getOrderedKeys(item).forEach(function (key) {
+
+if (!Object.prototype.hasOwnProperty.call(item, key)) return;
+
+const formatted = formatDisplayValue(item[key]);
+
+const row = document.createElement('div');
+
+row.className = 'detail';
+
+addText(row, 'dt', getFieldLabel(key));
+
+addText(row, 'dd', formatted.text, null, formatted.missing);
+
+details.appendChild(row);
+
+});
+
+
+
+card.appendChild(details);
+
+results.appendChild(card);
+
+});
+
+}
+
+
+
+form.addEventListener('submit', function (event) {
+
+event.preventDefault();
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+if (!terms.length) return;
+
+input.blur();
+
+closeSuggestions();
+
+button.disabled = true;
+
+status.textContent = 'Searching…';
+
+const ranked = records
+
+.map(function (item) { return scoreRecord(item, terms); })
+
+.filter(Boolean)
+
+.sort(function (a, b) {
+
+if (a.rank !== b.rank) return a.rank - b.rank;
+
+return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+
+})
+
+.map(function (entry) { return entry.item; });
+
+displayResults(ranked);
+
+button.disabled = false;
+
+});
+
+
+
+input.addEventListener('input', function () {
+
+results.replaceChildren();
+
+if (!input.value.trim()) {
+
+closeSuggestions();
+
+status.textContent = records.length ? 'Start typing to see matching Rasa records.' : 'Loading Rasa records…';
+
+return;
+
+}
+
+showSuggestions();
+
+status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search.';
+
+});
+
+
+
+input.addEventListener('keydown', function (event) {
+
+if (event.key === 'ArrowDown' && suggestions.length) {
+
+event.preventDefault();
+
+setActiveSuggestion(activeSuggestion + 1);
+
+} else if (event.key === 'ArrowUp' && suggestions.length) {
+
+event.preventDefault();
+
+setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1);
+
+} else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) {
+
+event.preventDefault();
+
+selectSuggestion(activeSuggestion);
+
+} else if (event.key === 'Escape') {
+
+closeSuggestions();
+
+}
+
+});
+
+
+
+document.addEventListener('click', function (event) {
+
+if (!form.contains(event.target)) closeSuggestions();
+
+});
+
+
+
+google.script.run.withSuccessHandler(function (data) {
+
+records = Array.isArray(data) ? data : [];
+
+status.textContent = records.length ? 'Start typing to see matching Rasa records.' : 'No Rasa records available.';
+
+}).withFailureHandler(function () {
+
+status.textContent = 'Could not load Rasa records. Check getRasaFormulations() in Code.gs.';
+
+}).getRasaFormulations();
+
+</script>
+
+</body>
+
+</html> WAIT FOR SCRIPT
+
+Got it—I've received the HTML/CSS/JS code and noted "WAIT FOR SCRIPT." Send over the script whenever you're ready, and let me know what you'd like done with it for GitHub.
+
+function doGet(e) {
+
+return HtmlService.createHtmlOutputFromFile("R&B,")
+
+.setTitle("KITCHEN")
+
+.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+
+}
+
+
+
+function getRasaFormulations() {
+
+return [
+
+{
+
+type: "bhasma",
+
+name: "Abhraka Bhasma",
+
+dosage: "125 mg–375 mg (AFI Part I 18:1)",
+
+anupana: "Madhu, Ghruta, Triphala Kwatha, Guduchi Sattva",
+
+pathyapathya: "Apathya: Kshara, Amla, Chanaka, Masha, Kola, Karkati, Vruntaka, Taila",
+
+sideEffects: "Ashuddha causes Pida, Kushtha, Kshaya, Pandu, Shotha, Hratpida, Mandagni",
+
+sevanaKala: "Once or twice daily",
+
+shantiUpaya: null,
+
+researchUpdates: "Prameha clinical study (11 pts, 8 marked improvement); in vitro anticancer activity increases up to 100 Puta (lung, leukemia, prostate lines); immunomodulatory (NBT leucocyte stimulant); antihyperglycemic in STZ diabetic rats; mitigates allergic airway inflammation in asthma model",
+
+kalaMaryada: "1 month in Kshaya Roga (with Swarna Bhasma); 3 months with Amalaki, Maricha, Pippali & Vidanga in Prameha & Mandagni"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Makshika Bhasma",
+
+dosage: "1/2 Gunja to 2 Gunja (60–250 mg) per Bala & Kala",
+
+anupana: "Madhu (also Vara, Vyosha, Vella, Sajya in A.P. 4/10)",
+
+pathyapathya: "After digestion: Hita Mita Ashana (small wholesome meals); Kulattha, Kakamachi, Kapota (pigeon meat)",
+
+sideEffects: "Ashuddha: Netra Vikruti, Mandagni, Kushta, Halimaka, Vata Prakopaka",
+
+sevanaKala: null,
+
+shantiUpaya: "Kulattha Kwatha or Dadima Twaka Kwatha in Apakwa Makshika Janya Vikara",
+
+researchUpdates: "Antioxidant study (200 mg/kg): reduced MDA, increased CAT & GSH, inhibited lipid peroxidation vs. CCl4; XRD/EDAX characterization; case report Psoriasis vulgaris (Ek-kushtha) with Shuddha Gandhaka, Amalaki juice & Gomutra (500 mg BD for 8 weeks)",
+
+kalaMaryada: "1 month in Rajayakshma (+Shilajatu, Abhraka, Vidanga + Madhu); 2 months for strength & virility (+Vamsalochana-Madhu); 7 days in Kasa"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Swarna Bhasma",
+
+dosage: "1/8th Ratti to 1/2 Ratti (15.6 mg–31.2 mg)",
+
+anupana: "Trikatu and Ghruta (R.R.S. 8/18)",
+
+pathyapathya: "Pathya: all except Bilva Phala (avoid Bilva Phala); Contraindication: Kushmada, Tila Taila, Masha, Rajika, Madya, Amla, Masura",
+
+sideEffects: "Ashuddha/Asamyak Marita causes Bala & Virya Nasha, diseases, and Death",
+
+sevanaKala: "Morning or after food digestion",
+
+shantiUpaya: "Haritaki and Sita (sugar) for 3 days",
+
+researchUpdates: "Blood compatibility study (28–35 nm): no blood cell aggregation/protein adsorption, negligible complement/platelet activation, non-cytotoxic; 5-yr prospective cancer study (39/43 completed: rectal 70%, lung 40%, gall bladder 40%, liver 37.5%, pancreas 16.66%); Swarna Prashana RCT in 102 infants (IgG changes, safe)",
+
+kalaMaryada: "6 months for Medha Shakti Vruddhi (+Vacha, Guduchi, Shunthi, Shatavari); 3 months or regular intake for Krusha, Pumsavana (+Shalaparni, Vidarikanda, Kapikacchu Beeja)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Rajata Bhasma",
+
+dosage: "1/4 Ratti to 1 Ratti",
+
+anupana: "Chitrakamula Kashaya, Parpataka Kashaya, Ushira Kashaya, Brahmi Swarasa",
+
+pathyapathya: null,
+
+sideEffects: "Ashuddha/Apakwa causes Ayu, Shukra & Bala Kshaya, Santapa, Vidabandha",
+
+sevanaKala: "Morning (for Yakshma, Pandu, Udara, Arsha, Shwasa, Netra, Pitta Roga)",
+
+shantiUpaya: "Sharkara (sugar) along with Madhu (honey) for 3 days",
+
+researchUpdates: "Non-toxic to cells vs. pure AgNPs; clinical Medhya study (10 volunteers, 100 mg OD Rajata Bhasma with lukewarm water + 10 ml BD Shankhapushpi syrup for 30 days: 6 improved, 4 mild, remote memory p<0.001)",
+
+kalaMaryada: "2 months in Karshya Roga (+Shalaparni, Kapikacchu Beeja, Shatavari Churna); 1 month in Pandu Roga (+Ghruta, Madhu, Haridra Swarasa, or Katuki & Haritaki); 2 months in Sarvanga/Ekanga Vata (+Parada Bhasma/Rasasindura + Katuki Swarasa)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Lauha Bhasma",
+
+dosage: "1/4 Ratti to 2 Ratti",
+
+anupana: "Madhu, Ghruta, Trikatu Churna, Triphala Churna, Trikatu Kwatha, Guduchi Swarasa (AFI Part I)",
+
+pathyapathya: "Amla Rasa Dravya",
+
+sideEffects: "Ashuddha causes Ayu, Bala, Kanti Nasha, Hrudyapida, Sharira Krushata; Shodhita/Asamyak Marita causes Daha, Sweda, Aruchi, Murcha, Rechana, Vamana, Bhrama",
+
+sevanaKala: "Between food (Vishtambha, Amlapitta), end of food (Parinamashula), morning (Rasayana); Morning and after food digestion",
+
+shantiUpaya: "Agastya Swarasa along with Vidanga for licking",
+
+researchUpdates: "Haematinic activity in HgCl2-induced anemic rats; clinical study in 30 healthy volunteers (125 mg BD Lauha Bhasma + 1 g Pippali powder showed Hb rise of 18.93%); no mortality up to 30 & 180 TED in acute toxicity study (whereas Bhasma from Ashuddha Tamra was toxic)",
+
+kalaMaryada: "1 month in Pleeha Vruddhi (+Trikatu, Shankha Bhasma) and Arsha (+Nagakeshara, Haritaki + Madhu)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Vanga Bhasma",
+
+dosage: "1 Ratti to 2 Ratti (125 mg–250 mg)",
+
+anupana: "Ghruta, Tulasi Swarasa, Madhu",
+
+pathyapathya: "Shali, Mudga Supa, Navanita, Tila, Patola, Tikta Dravya, Takra",
+
+sideEffects: "Ashuddha causes Gulma, Hrudaya Roga, Shula, Arsha, Kasa, Prameha, Shwasa, Vamana",
+
+sevanaKala: "Twice daily (for 1 month)",
+
+shantiUpaya: "Meshashrunga, Sita for 3 days",
+
+researchUpdates: "Long-term antihyperglycemic effect in impaired glucose tolerance & alloxan diabetic rats; crystalline size 52.64 nm (traditional) vs. 61.27 nm (muffle furnace); Type 2 DM RCT (64 pts, 28 days: Vanga Bhasma 250 mg + Guduchi Ghana 250 mg + old honey 3 ml showed moderate antihyperglycemic activity)",
+
+kalaMaryada: "1 month in Prameha (+Guduchi Sattva & Madhu) and for Shukra improvement (+Musali Churna)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Naga Bhasma",
+
+dosage: "1/4 Ratti to 1 Ratti (31 mg–125 mg)",
+
+anupana: "Madhu",
+
+pathyapathya: "According to Roga Avastha; Avoid Vidahi, Guru Dravya, and Kulattha",
+
+sideEffects: "Ashuddha causes Prameha, Kshaya, Kamala; Apakwa causes Kushtha",
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: "Shuddha Gandhaka daily as antidote",
+
+researchUpdates: "Moderate antihyperglycemic effect (Parada Marita herbal media); clinical trial of Garbhapala Rasa (Naga Bhasma chief ingredient) in 170 pregnant women showed normal hematology, LFT, RFT, non-toxic at controlled doses",
+
+kalaMaryada: "7 days with Ghruta Lepa in Vicharchika"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Yashada Bhasma",
+
+dosage: "1/2 Ratti to 1 Ratti (62 mg–125 mg)",
+
+anupana: "Goghruta, Sita, Tambaula Swarasa",
+
+pathyapathya: "Apathya: Kshara, Amla, Taila, Sauvira, Vidahi, Dvidala Anna",
+
+sideEffects: "Ashuddha/Apakwa causes Gulma, Prameha, Kshaya, Kushtha",
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: "Bala, Haritaki, Sharkara for 3 days",
+
+researchUpdates: "Reported to increase virility & intelligence and arrest myopia; Type 2 DM open-level study (193 pts, 12 weeks): Nisha Katakadi Kashaya 15 ml, Yashada Bhasma 125 mg capsule, or both showed good efficacy",
+
+kalaMaryada: "2 months with Dhattura patra & Gunja Beeja Churna Lepa in Shwitra Roga"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Sisa Bhasma",
+
+dosage: "1/2 Ratti to 2 Ratti (62 mg–250 mg)",
+
+anupana: "Madhu",
+
+pathyapathya: "According to Roga Avastha",
+
+sideEffects: "Ashuddha causes Daha, Murcha, Rakta Vikara, Mandagni, Malabandha",
+
+sevanaKala: null,
+
+shantiUpaya: null,
+
+researchUpdates: null,
+
+kalaMaryada: null
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shuddha Shilajatu",
+
+dosage: "2 Ratti–8 Ratti (500 mg–1 g) (R.T.); also 1 Pala (96 g), 1/2 Pala (48 g), 1 Karsha (12 g) (C.Chi. 1/3/55)",
+
+anupana: "Milk, Takra, Mamsarasa, Dravva (C.Chi. 1/3/64)",
+
+pathyapathya: "According to Roga Avastha",
+
+sideEffects: "Ashuddha causes Kushtha, Jwara, Bhrama, Pitta Vikara, Sukha, Virya & Bala Nasha",
+
+sevanaKala: "Morning (Su. Chi. 13/10)",
+
+shantiUpaya: "Maricha + Ghruta for 7 days",
+
+researchUpdates: "Osteopenia RCT (60 postmenopausal women, 45–65 yrs, 48 weeks): 250 mg & 500 mg Shilajit extract significantly preserved lumbar spine & femoral neck BMD vs. placebo (p<0.001); 90-day trial (145 healthy volunteers): 250 mg BID",
+
+kalaMaryada: "7 weeks (Para), 3 weeks (Madhya), 1 week (Avara) (C.Chi. 1/3/54); 2 months in Kaphaja Roga (+Shuddha Guggulu, Triphala + Ushna Jala); 1 month for strength & Virya Vruddhi (+Musali-milk)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Gandhaka",
+
+dosage: "4 Ratti–8 Ratti (125 mg–1 g)",
+
+anupana: "Triphala, Ghruta, Bhrungaraja Swarasa, Madhu, Dhanyaka Kwatha",
+
+pathyapathya: null,
+
+sideEffects: null,
+
+sevanaKala: "Morning and Evening",
+
+shantiUpaya: "Go Ghruta along with Go Dugdha",
+
+researchUpdates: "Chronic toxicity study of Gandhaka Rasayana showed no toxicity at therapeutic doses; Dadru case report with oral Gandhaka Rasayana + Karpoora in Nimba Taila locally",
+
+kalaMaryada: null
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shuddha Gairika",
+
+dosage: "2 Ratti–4 Ratti (250 mg–500 mg)",
+
+anupana: "Madhu",
+
+pathyapathya: null,
+
+sideEffects: null,
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: null,
+
+researchUpdates: "Shodhana feasible with Godugdha or Goghruta; AES trace metals within permitted limits; minimal toxicity",
+
+kalaMaryada: null
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shuddha Kankshi",
+
+dosage: "1 Ratti–2 Ratti (125 mg–250 mg)",
+
+anupana: "Madhu",
+
+pathyapathya: null,
+
+sideEffects: null,
+
+sevanaKala: null,
+
+shantiUpaya: null,
+
+researchUpdates: "RCT in 50 females (21–27 yrs) with recurrent aphthous stomatitis: mucoadhesive alum patches reduced full recovery time vs. control",
+
+kalaMaryada: null
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shuddha Mukta Pishti & Pravala Bhasma",
+
+dosage: "1/4 Ratti–1 Ratti (31 mg–125 mg) / 1/4 Ratti–2 Ratti (31 mg–250 mg)",
+
+anupana: null,
+
+pathyapathya: null,
+
+sideEffects: null,
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: null,
+
+researchUpdates: "Pilot study of Rakta-Chap Har Yoga (containing Moti BD for 8 weeks) showed significant fall in SBP, DBP, MBP; Rat bone mineralization study showed prevention of Ca & estrogen-deficient loss; clinical study of Pravala Shakha & Pravala Mula Bhasma (500 mg TID for 21 days) in Amlapitta",
+
+kalaMaryada: "1 month in Rajayakshma (Mukta); 3 months for excessive palm/sole/body sweating (+Yashada Bhasma + Madhu)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Vajra Bhasma",
+
+dosage: "1/32–1/6 Ratti (3.9 mg–7.8 mg) / 2 Ratti (250 mg)",
+
+anupana: "Dugdha, Kshudra, Ghruta / Nimbu Swarasa, Ghruta, Madhu",
+
+pathyapathya: "According to Roga Avastha / Roga condition",
+
+sideEffects: "Ashuddha causes Kushtha, Parshwapida, Tapa",
+
+sevanaKala: "Morning / Twice daily",
+
+shantiUpaya: "Godugdha + Sita, Madhu, Ghruta for 7 days",
+
+researchUpdates: "Ayu-ND (Vajra Bhasma) showed immunomodulatory tumoricidal activity & dendritic cell activation in murine lymphoma; case report in Acute Lymphoblastic Leukemia (8 mg BD with herbal juices/Asava-Arishta + Majja Basti); Clinical study in Amlapitta (10 pts, 250 mg BD with water for 21 days) showed significant subjective & objective improvement",
+
+kalaMaryada: "7 days in Grahani Roga (+Shankha Bhasma + Trikatu Churna)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shankha Bhasma",
+
+dosage: "2 Ratti (250 mg) / 1–3 Ratti (125–375 mg)",
+
+anupana: "Nimbu Swarasa, Trikatu / Madhu",
+
+pathyapathya: "According to Roga Avastha / disease condition",
+
+sideEffects: "Ashuddha causes Vamana and Bhrama",
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: null,
+
+researchUpdates: "RCT in 80 GERD patients (300 mg BD with Amalaki): Nimbu Swarasa-purified Shankha Bhasma outperformed Kanji-purified; anti-ulcer effect in albino rats (indomethacin & cold-restraint stress)",
+
+kalaMaryada: "15 days BD with Ghruta in Grahani Roga (Shankha 2 parts + Kaparda 1 part + Kajjali 1 part + Pippali + Nimbu Swarasa)"
+
+},
+
+{
+
+type: "bhasma",
+
+name: "Shuddha Tankana",
+
+dosage: "125 mg",
+
+anupana: "Madhu, Trikatu Churna",
+
+pathyapathya: "According to disease condition",
+
+sideEffects: null,
+
+sevanaKala: "Twice daily",
+
+shantiUpaya: null,
+
+researchUpdates: "Acute toxicity safe up to 2000 mg/kg in mice (14 days); in vitro anti-inflammatory activity (72.22% membrane stabilization, 94.65% protein inhibition); clinical study of Tankana Bhasma Kavala in 40 tonsillitis patients (15 days); Tundikeri study (15 pts, alternate days for 13 days) with Madhu Pratisarana showed superiority over Sphatika Bhasma",
+
+kalaMaryada: null
+
+},
+
+{
+
+type: "yoga",
+
+name: "Dashamoola Kwatha (AFI Part 1 Page 55) - Ref: शा.म. 2/28-29; भै.र.कास 13; शा.म. 2/30-31",
+
+shloka: "शालिपर्णीपृष्ठिपर्णी बृहतीद्वयगोक्षुरैः विल्वाग्निमन्यस्योनाककाश्मरीपाटला युतैः । पिवेत् ॥ दशमूलमिति ख्यातं कथितं तज्जलं (शा.म. 2/28-29)\nवातादीन श्लेष्मसमुद्भवे । दिली चूर्ण संयुक्तं दशमूली जलं पिवेत् ॥ (भै.र.कास 13)\nवात श्लेष्मज्वरापहम् । त्यस्वेदकासन्यासविकारनुत्",
+
+ingredients: "Prushniparni - 1 part, Shalaparni - 1 part, Bruhati - 1 part, Kantakari - 1 part, Gokshura 1 part, Bilva - 1 part, Agnimantha - 1 part, Shyonaka - 1 part, Gambhari - 1 part, Patala - 1 part.",
+
+method: "As per classical Kwatha / Kalpa method in text (not separately detailed beyond Kwatha/decoction preparation in extracted snippet).",
+
+matra: "48 ml",
+
+indications: "Parshwashula, Vata Shleshma Jwara, Sannipataja Jwara, Sutika Dosha, Shosha, Bhrama, Tandra, Mastaka Shula, Kaphaja Kasa Nashaka, Hrudya, Kantha disorders, etc.",
+
+anupana: "Pippali Churna.",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "Animal study on Dashmoola showed analgesic, anti-inflammatory, and anti-platelet effects comparable to aspirin (Parekar RR et al., Ayu 2015). Comparative clinical study on Dashmoola Kwath Nadi Sweda vs. local steam bath in Sandhi Gata Vata showed significant improvement in subjective parameters, with Nadi Sweda more effective (Namita Patel, IAMJ 2022).",
+
+notes: "Contains compounds such as gangetinin, desmodin, beta-sitosterol, diosgenin, solasodine, umbelliferone, marmesin, luteolin, baicalein, oroxindin, gmelinol; predominantly Tikta/Kashaya/Madhura rasa, Ushna/Shita virya across components."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Mahamanjistadi Kwatha (AFI Part I page 59) - Ref: शा.म. 2/137-141",
+
+shloka: "मञ्जिष्ठामुस्त कुटज गुडूची कुष्ठ नागरैः । क्षुद्रावचानिम्ब निशाद्वयफलत्रिकैः ॥ पटोल कटुकी मूर्वा विड‌ङ्गासन चित्रकैः। शतावरी प्रायमाणा कृष्णेन्द्रयववासकैः ॥ भृङ्गराजमहादारुपाठाखदिर चन्दनैः त्रिवृद्धरणकैरातवाकुर्चीकृतमालकैः शाखोटक महानिम्ब करञ्जातिविषाजतैः इन्द्रवारुणिकानन्तासरिवापर्पटैः समेः एभिः कृतं पिवेत्ववाचं कणा गुग्गुलं संयतम। (शा.म. 2/137-141)",
+
+ingredients: "Manjishta, Musta, Kutaja, Guduchi, Kushta, Nagara, Bharngi, Kshudra, Vacha, Nimba, Two types of Nisha, Triphala, Patola, Katuki, Murva, Vidanga, Asana, Chitraka, Shatavari, Trayamana, Krishna, Indrayava, Vasaka, Bhringaraja, Mahadaru, Patha, Khadira, Chandana, Trivruta, Varuna, Kirata, Bakuchi, Kritamalaka, Shakhotaka, Maha Nimba, Karanja, Ativisha, Jala, Indravaruni, Ananta, Sariva and Parpata; with powder of Kana and Guggulu.",
+
+method: "Prepared as a Kwatha (decoction) from the listed drugs, taken with powder of Kana and Guggulu.",
+
+matra: "48 ml",
+
+indications: "Beneficial in eighteen types of Kushta, Vatarakta, Ardita, Upadamsha, Shlipada, Supti, Pakshaghata, Medoroga, and Netra Roga.",
+
+anupana: "Pippali, Guggulu; Kana and Guggulu (known as Bruhata Manjishtadi Kwatha when taken with Kana and Guggulu).",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "Antimicrobial study showed inhibition of S. aureus, C. albicans, P. aeruginosa, S. epidermidis, and E. coli. Case report (7-year-old boy with childhood atopic dermatitis) using Mahamanjishthadi Kwatha 10 ml TID for 45 days with adjuncts showed reduced itching and skin dryness (Chetan Kumar VK et al., J. Ayur. Herb Med 2017).",
+
+notes: "Screening indicates alkaloids, steroids, and related phytochemicals. With powder of Kana and Guggulu it is known as Bruhata Manjishtadi Kwatha."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Pushyanuga Churna (AFI-Part 1, Page 113) - Ref: मै.र. प्रदर 66/25-27; भै.र. प्रदर 28-30",
+
+shloka: "बिल्वं लोधे सगैरिकम् । त्रिफलां मरिचं शुण्ठी मृद्धीका रक्बन्दनम् ॥ कट्वङ्गवत्सकानन्ताधातकीमधुकार्जुनम् पुष्येणोद्धृत्य तुल्यानि श्लक्ष्ण चूर्णानि कारयेत् ॥ (भै.र. प्रदर 66/25-27)\nपाठाजम्याप्रयोर्मध्ये शिलाभेदं रसाक्षम् । अम्बहकी मोचरसः समता पथकेशरम् ॥ वाह्वीकातिविषा मुस्तं चूर्ण पुष्यानुर्ग योनितो रजोदोर्ष श्वेत नीलं सपतकम्। नाम हितमात्रेयपूजितम् ॥ ... जानि शौद्रेण",
+
+ingredients: "Patha, Jambu, Amra, Pashanabheda, Rasanjana, Ambasthaki, Mocharasa, Lajjali, Padamakeshara, Kumkuma, Ativisha, Musta, Bilva, Lodra, Shuddha Gairika, Katphala, Maricha, Shunthi, Draksha, Rakta Chandana, Aralu, Kutaja, Anantamula, Dhataki, Madhuka, and Arjuna (each one part).",
+
+method: "Prepare fine powders of all ingredients separately and mix together by triturating in Khalva Yantra; store in airtight glass bottles. All ingredients are traditionally collected on the day of Pushyami constellation.",
+
+matra: "1–3 gms",
+
+indications: "Asrugdara, Shweta Pradara, Rajodosha, Arsha, Yoni Dosha Nashaka.",
+
+anupana: "Madhu and Tandulodaka.",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "RP-HPLC and HPTLC marker profiling studies quantified betulinic acid, mangiferin, chlorogenic acid, ursolic acid, beta-sitosterol, and lupeol (Shailajan S et al., 2017; Rathore P et al., 2022). Multicentric single-arm clinical study (80 abnormal uterine bleeding patients) with Pushyanuga Churna 3 g and Usheerasava 20 ml BD for 90 days showed significant improvement (P<0.001) in bleeding and well-being index with no adverse reactions (Chandla A et al., J. Herb. Med. 2023).",
+
+notes: "Contains betulinic acid, mangiferin, chlorogenic acid, ursolic acid, beta-sitosterol, lupeol; mostly Kashaya/Tikta/Madhura rasa. Favoured by Acharya Atreya; Ambastha is popular in the south while others use Lakshamana in place of Ambastha."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Sudarshana Churna (AFI Part Page 116) - Ref: मै.र. ज्वर. 436-440; भै.र. ज्वर. 313-317",
+
+shloka: "कालीयकन्तु रजनी देवदारु बचा धनम् अभया धन्वयास क्षुद्रा महौषधम् ॥ प्रायन्ती पर्पटं निम्बं ग्रन्धिर्क बालके शटी। पौष्करे मागधी मूर्या कुटजं मधुयष्टिका ॥ शिद्धवं सेन्द्रमर्थ बरी दार्वी कुचन्दनम्। पद्मकं सरलोशीरं त्वचे सौराष्ट्रीका स्थिरा यमान्यतिविधा बिल्वं मरिचं गन्धषत्रकम् । यात्री गुडुची कटुकं सचित्रकपटोलकम् ॥ कचैव सर्वाणि समभागानि कारयेत्। चानकैरा सम्प्रकल्पयेत् ॥ (भै.र. ज्वर. 436-440)\nपृधन्दोषांश विविधान् समस्तान् विषमज्वरान्। प्राकृतं वैकृतक्षाधि सौम्यं तीक्ष्णमथापि च। अन्तर्गतं यहिः",
+
+ingredients: "Kalivaka (Pita Chandana), Haridra, Devadaru, Vacha, Musta, Haritaki, Dhanvayasa, Karkataka Sringi, Trayamana, Kantakari, Shunthi, Parpata, Vacha, Pippali, Murva, Kutaja, Yasthimadhu, Sigru Beeja, Indrayava, Shatavari, Nimba, Pippali Mula, Balaka, Shati, Daruharidra, Patranga, Padmaka, Sarala, Usira, Twaka, Saurastra Mrittika, Shaliparni, Yavani, Ativisha, Bilva, Maricha, Gandha Patraka, Amalaki, Guduchi, Katukarohini, Chitrakamula, Patola Patra, Prusniparni (each one part) and Kiratatikta (43 parts).",
+
+method: "Prepare fine powder of all ingredients separately and mix thoroughly in Khalva Yantra to obtain Sudarshana Churna.",
+
+matra: "2–4 gms",
+
+indications: "Jwara caused by single Dosha, all Jwaras, types of Vishama Jwara, Prakruta and Vaikruta Jwara, Saumya and Tikshna Jwara, Antargata and Bahirgata Jwara, Sama and Nirama Jwara, Sadhya and Asadhya Jwara, Varidoshaja Jwara, Viruddha Bheshaja Jwara; also Pliharoga, Yakruta Roga, and Gulma.",
+
+anupana: "Warm water.",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "HPTLC quantification validated biomarkers including mangiferin, oleanolic acid, ursolic acid, gallic acid, quercetin, and curcumin (Kaur P et al., BMC Complement. Med. Ther. 2020). In vitro and in vivo antioxidant study in rats showed statistically significant decrease in serum TBARS levels vs. control (Weerakoon WASS et al., Evid. Based Complement. Alternat. Med. 2018).",
+
+notes: "Xanthonoids (mangiferin), triterpenoids (oleanolic & ursolic acids), phenolics (gallic acid, quercetin, curcumin); predominantly Tikta rasa and Ushna/Shita actions across herbs. Kiratatikta is taken in 43 parts while other listed components are 1 part each."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Lavana Bhaskara Churna (AFI-Part I, Page 114) - Ref: शा.म. 6/139-141; शा.म. 6/142-144",
+
+shloka: "सामुद्रलवर्ण पञ्च सौवर्चलं ग्राहां दाडिमं स्याच्चतुष्कर्ष त्वगेले एतच्चूर्णीकृतं सर्व लवर्ण कार्यमाष्टककर्षमितं बुधैः विडं सैन्धवधान्यकात् ॥ पिप्पलीमूलं कृष्णाजीरक पत्रकम् । नागकेशरतालीसम्लवेतसके विकर्षमात्राण्येतानि प्रत्येक मरिचं जीरकं विश्वमेकैकं तथा कारयेबुध ।। चार्धकार्षिके। भास्कराभिधम् (शा.म. 6/139-141)\nप्रयार्ण देथे तु विधीय गुण तुमस्तु सक्रसुरासबैः। गुल्लीहानमुदरंशयम् ॥ व्यतिग्रहणी मुड़े विवन्धं च भगन्दरम्। शोफे शूलं चासकासावामवातं चड्डजम् ॥ मन्दादिं नाशयेदेतदवीपन पाचनं",
+
+ingredients: "Eight Karsha of Samudra Lavana; five Karsha each of Sauvarchala Lavana, Bida Lavana, and Saindhava Lavana; two Karsha each of Dhanyaka, Pippali, Pippalimula, Krishna Jiraka, Patra, and Nagakeshara; four Karsha of Dadima; one Karsha each of Talisa, Amlavetasa, Maricha, Jiraka, and Vishwa; half Karsha each of Twaka and Ela.",
+
+method: "As per classical Churna preparation (pulverizing and blending ingredients into fine powder; exact step-by-step text not expanded in snippet).",
+
+matra: "One Shana",
+
+indications: "Vata Kaphaja Gulma, Pliha, Udara, Kshaya, Arsha, Grahani, Kushta, Vibandha, Bhagandara, Shopha, Shula, Shwasa, Kasa, Amavata, Hrudruja, Mandagni; acts as Dipana and Pachana.",
+
+anupana: "Mastu, Takra, Sura, Ushna Jala.",
+
+sevanaKala: "For Agni Dipana along with food.",
+
+researchUpdates: "Clinical study by Wange M et al. in 15 patients of Grahani Roga reported 9 patients achieved marked relief in symptoms such as Aruchi, Agnimandya, Trushna, Chardi, and Adhmana (Insight Ayurveda proceedings, 2011/2013).",
+
+notes: "Salts (NaCl forms), piperine, eugenol, cinnamaldehyde, mesua ferrol, abiesin, garcinol, cambogin, cuminin, gingerol/zingiberol, tannins, borneol/camphor; Lavana/Katu/Tikta rasa and Dipana-Pachana action."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Bilvadi Gutika (AFI Part 1 Page 188) - Ref: अ.हृ.उ. 36/84",
+
+shloka: "मोनिशा वस्तस्य मुत्रेण सुक्ष्मपिट (अ.हृ.उ. 36/84)",
+
+ingredients: "Bilva, Tulasi Pushpa, Karanja, Tagara, Devadaru, Haritaki, Bibhitaki, Amalaki, Shunthi, Maricha, Pippali, Haridra, Daruharidra, and Vasta Mutra.",
+
+method: "Prepared with Vasta Mutra and fine trituration/processing into Gutika (details in text snippet partly abbreviated).",
+
+matra: "Nasya, Anjana and Lepa depended on condition.",
+
+indications: "Luta, Vruchika, Sarpa Visha, Visuchika, Alaji, Gara Dosha, Jwara, Bhuta Badhahara (toxicological conditions).",
+
+anupana: "Nasya, Anjana and Lepa depended on condition.",
+
+researchUpdates: "Experimental study in Wistar Albino rats on cobra venom (LD50 1098 ug, OECD 425) showed good protection against low-intensity envenomation and moderate protection at high dose (Sunitha Gopa Kumar & Gamla Hussain, Ann. Ayurvedic Med. 2020/2021). Clinical/review findings note utility in skin disorders including purulent lesions and post-Ayurvedic management healing idiopathic granulomatous mastitis with fewer adverse effects (KM Divya et al., Ann. Phytomed. 2023).",
+
+notes: "Xanthotoxin, umbelliferone, cardinene, camphone, eugenol, karanjin, pongapin, hydroxyvalerenone, chebulinic/tannic acids, vit C, phyllemblin, gingerol, curcumene, piperine, curcone, karachine, taxilamine. Also referenced as Visha Bilwadi Gutika / Vilwadi Gutika in toxicity/anti-venom studies."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Chitrakadi Gutika (AFI-Part I, Page 186) - Ref: च.चि. 15/96-97",
+
+shloka: "चित्रकं पिप्पली मूलं ही क्षारी लवणानि च। मोर्ष हिङग्वजमोदां च चव्यं चैकत्र चूर्णयेत् ॥ मुष्टिका मातुलुङ्ङ्गस्य दाडिमस्य रसेन वा। (च.चि. 15/96-97)\nकृता विपाचयत्याम दीपयत्याशु चानलम् ॥",
+
+ingredients: "Chitraka, Pippalimula, two Kshara (Yava and Sarja), Lavana (salt Sauvarchala, Saindhava, Vida, Samudra, Audbhida), Trikatu (Shunthi, Maricha, Pippali), Hingu, Ajamoda, and Chavya.",
+
+method: "Mix Chitraka, Pippalimula, Yava & Sarja Kshara, Lavanas, Trikatu, Hingu, Ajamoda, and Chavya together and triturate with Matulunga Swarasa or Dadima Swarasa to prepare Gutika.",
+
+matra: "2–4 Gutika",
+
+indications: "Useful for digestion of Ama and stimulation of Agni (Mandagni, Grahani Roga, gastrointestinal symptoms).",
+
+anupana: "Warm Jala, Takra.",
+
+sevanaKala: "After Bhojana.",
+
+researchUpdates: "UV-spectrophotometry showed 9 of 16 ingredients contain alkaloids with 0.16% total alkaloid concentration (Ajanal M et al., Anc. Sci. Life 2012). HPTLC noted zingiberene, plumbagin, piperine, and mineral salts (NaCl, KCl from salts/Yavakshara/Sarjikshara). Single case study with Chitrakadi Vati and Ekakala Bhojana showed significant improvement in Mandagni/GI symptoms (Rekha Singh Jatav et al., J. Ayurveda Integr. Med. Sci. 2024).",
+
+notes: "Zingiberene, plumbagin, piperine, NaCl, KCl (halite/sylvine); plumbagin is noted for cardiotonic, hepatoprotective, neuroprotective, antiatherogenic, anti-inflammatory, analgesic, and antidepressant actions."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Sanjivani Vati (B.R. Jwaradhikara) - Ref: शा.म. 7/18-19; शा.म. 7/20-21",
+
+shloka: "विडङ्ग नागरं कृष्णा पश्यामलविभीतकम्। बचा गुडुची भल्लातं सविर्ष चात्र योजयेत् ॥ एतानि समभागानि गोमूत्रेणैव पेषयेत् । गुञ्जाभा गुटिका कार्यों दद्यादाईकी रसैः ॥ (शा.म. 7/18-19)\nएकापटीर्णगुत्येषु वे विषूच्यां प्रदापयेत।",
+
+ingredients: "Vidanga, Nagara, Krishna, Pathya, Amalaka, Bibhitaki, Vacha, Guduchi, Bhallataka, and Vatsanabha (each one part), processed with Gomutra (cow urine).",
+
+method: "Powder Vidanga, Nagara, Krishna, Pathya, Amalaka, Bibhitaki, Vacha, Guduchi, Bhallataka, and Vatsanabha (equal parts), macerate with cow urine, and roll into pills of Gunja size.",
+
+matra: "Ajirna and Gulma: 1 pill with Adraka; Visuchika: 2 pills; Sarpa Damsha: 3 pills; Sannipataja Jwara: 4 pills.",
+
+indications: "Ajirna, Gulma, Visuchika, Sarpadamsha, Sannipataja Dosha.",
+
+anupana: "Adraka Swarasa, warm water.",
+
+researchUpdates: "Experimental study in mice on snake venom poisoning reported enhanced survival in Russell's viper venom poisoning, while ineffective against common cobra venom; also noted effective alongside Lashunadi Vati in diarrhea-predominant IBS (Tarang Rawat et al., IAMJ 2023).",
+
+notes: "Embelin, christembine, a-curcumene, gingerol, zingiberene, zingiberol, tannic acid, vit C, anthraquinone, ellagic acid, acorenone, tinosporin, bio-flavonoids, pseudaconitine; Tikshna/Vyavayi/Vikasi actions. Contains Vatsanabha (pseudaconitine) and Bhallataka."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Vyoshadi Vati (AFI Part III Page 253) - Ref: शा.म. 7/22-23½; शा.म. 7/23",
+
+shloka: "व्योषाम्लवेतसे चव्यं तालीसे चित्रर्क तथा। जीरके तिन्तिडीकं च प्रत्येकं कर्ष भागिकम्। त्रिसुगन्धं त्रिशाणं स्याहुडः स्यात्कर्ष विंशतिः ॥ (शा.म. 7/22-23½)\nघ्योषादि गुटिका सेयं पीनसवासकासजित् । रुचि स्वरकारी",
+
+ingredients: "Vyosha, Amlavetasa, Chavya, Talisa, Chitraka, Jiraka, Tintidaka (each one Karsha), three Shana of Trisugandha (Ela, Twak, and Patra), and twenty Karsha Guda.",
+
+method: "Combine Vyosha, Amlavetasa, Chavya, Talisa, Chitraka, Jiraka, Tintidaka (1 Karsha each), Trisugandha (3 Shana), and Guda (20 Karsha) and make into pills.",
+
+matra: "2–3 Vati",
+
+indications: "Pinasa, Shwasa, Kasa, Aruchi, Pratishyaya; improves Ruchi (taste) and Swara (voice).",
+
+anupana: "Madhu.",
+
+sevanaKala: "Muhurmuhu (for Pinasa, Pratishyaya).",
+
+researchUpdates: "Clinical study in 30 Pratishyaya patients given Vyoshadi Gutika 2 tablets (375 mg each) with lukewarm water for 30 days showed satisfactory results with >76% symptomatic improvement and no untoward adverse effects (Sharma V, 5th World Ayurveda Congress, Anc. Sci. Life 2012).",
+
+notes: "Piperine, gingerol, garcinol, cambogin, abiesin, beta-sitosterol, plumbagin, cuminin, cinnamaldehyde, eugenol, tiglyol."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Bala Chaturbhadra Churna / Rasa (B.R. Balarogadhikara) - Ref: मै.र. 71/38",
+
+shloka: "घन कृष्णाक्षणागृड्‌ङ्गी चूर्ण क्षौद्रेण संयुतम् । शिशोर्वरातिसाप्ने धासकासवगीहरम् ॥ (भै.र. 71/38)",
+
+ingredients: "Ghana (Musta), Krishna (Pippali), Aruna (Ativisha), and Sringi (Karkatasringi) - each one part.",
+
+method: "Mix all ingredients thoroughly by triturating in Khalva Yantra, then store in airtight glass bottles.",
+
+matra: "500 mg twice daily",
+
+indications: "Treatment of Bala (paediatric) Jwaratisara, Kasa, Shwasa, and Vamana in children.",
+
+anupana: "Madhu.",
+
+sevanaKala: "Muhurmuhu with honey (in Shwasa, Kasa).",
+
+researchUpdates: "Acute and chronic toxicity studies showed no signs of toxicity even at high dosages, and bone marrow cellularity study indicated no likely mutagenicity potential (Joshi A et al., J. Ayurveda Integr. Med. Sci. / review 2019).",
+
+notes: "Alkaloids, flavonoids, phenolics, carbohydrates, tannins, sterols, and triterpenoids. Heading reads 'Bala Chaturbhadra Rasa' while text and study refer to 'Balchaturbhadra Churna' (4 ingredients: Musta, Pippali, Ativisha, Karkatasringi)."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Simhanada Guggulu (AFI-Part 1, Page 71) - Ref: मै.र.आम. 29/190-191; मै.र.आम. 132-135",
+
+shloka: "तत्रय कायस्य त्रिफलायाः सचर्णितम मौगन्धिकपाल कौशिकस्य पल तथा कुडवं चित्रतैलस्य बाजयेत् पाकविद्वैद्यः यत्नतः । सर्वमादाय पाने लोहमये गुढ़े ॥ (भै.र.आम. 29/190-191)\nहन्तिवार्त तथा पित्तं श्लेष्माणं खक्षपदगुताम् । श्वास सुदुर्जयं हन्ति कार्स पक्षविध तथा ॥ कुष्टानि बात रक्तानि गुल्मशूलोदराणि च। आमवातं जयेदेतदपि वैद्य विवर्जितम् ॥ एतदभ्यासयोगेन जरापलितनाशनम् सर्पिस्तैलवसोपेतमश्नीयाच्छालिषष्टि",
+
+ingredients: "Triphala Kwatha 120 ml, Shuddha Gandhaka 40 gm, Shuddha Guggulu 40 gm, and Eranda Taila 160 gm.",
+
+method: "Mix all ingredients in a strong iron vessel and cook carefully until solid consistency is attained. Make uniform 1 gm pills, dry in shade, and store in glass bottles.",
+
+matra: "3 gm",
+
+indications: "Vata, Pitta, and Kaphaja Roga, Khanja, Pangu, severe Shwasa, five types of Kasa, Kushta, Vatarakta, Gulma, Shula, Udara, and Amavata.",
+
+anupana: "Warm water.",
+
+sevanaKala: "Twice daily.",
+
+pathyapathya: "Shastika Shali with Ghruta, Taila, Vasa.",
+
+researchUpdates: "Clinical study in 24 Amavata patients over 8 weeks comparing Shiva Guggulu (6 g/day) and Simhanada Guggulu (6 g/day) showed better results with Simhanada Guggulu (Pandey SA et al., Ayu 2012). In vitro study showed significant alpha-amylase inhibition and antioxidant activity (Kumar et al., J. Herbal Drug 2013).",
+
+notes: "Phenols/polyphenols, alkaloids, flavonoids, terpenoids, sterols, resins, gallic acid, guggulsterones, quercetin, carotenoids, tocopherols, phytosterols, phospholipids. Cooked in an iron vessel (Lauha patra)."
+
+},
+
+{
+
+type:
+
+Received—your script cut off right at type: at the end of the last entry (Simhanada Guggulu). Go ahead and paste the rest of the script whenever you're ready, and let me know what you want to do with it for GitHub!
+
+WAIT FOR MORE
+
+Got it—waiting for the rest of the script! Paste the remaining code whenever you're ready.
+
+type: "yoga",
+
+name: "Simhanada Guggulu (AFI-Part 1, Page 71) - Ref: मै.र.आम. 29/190-191; मै.र.आम. 132-135",
+
+shloka: "तत्रय कायस्य त्रिफलायाः सचर्णितम मौगन्धिकपाल कौशिकस्य पल तथा कुडवं चित्रतैलस्य बाजयेत् पाकविद्वैद्यः यत्नतः । सर्वमादाय पाने लोहमये गुढ़े ॥ (भै.र.आम. 29/190-191)\nहन्तिवार्त तथा पित्तं श्लेष्माणं खक्षपदगुताम् । श्वास सुदुर्जयं हन्ति कार्स पक्षविध तथा ॥ कुष्टानि बात रक्तानि गुल्मशूलोदराणि च। आमवातं जयेदेतदपि वैद्य विवर्जितम् ॥ एतदभ्यासयोगेन जरापलितनाशनम् सर्पिस्तैलवसोपेतमश्नीयाच्छालिषष्टि",
+
+ingredients: "Triphala Kwatha 120 ml, Shuddha Gandhaka 40 gm, Shuddha Guggulu 40 gm, and Eranda Taila 160 gm.",
+
+method: "Mix all ingredients in a strong iron vessel and cook carefully until solid consistency is attained. Make uniform 1 gm pills, dry in shade, and store in glass bottles.",
+
+matra: "3 gm",
+
+indications: "Vata, Pitta, and Kaphaja Roga, Khanja, Pangu, severe Shwasa, five types of Kasa, Kushta, Vatarakta, Gulma, Shula, Udara, and Amavata.",
+
+anupana: "Warm water.",
+
+sevanaKala: "Twice daily.",
+
+pathyapathya: "Shastika Shali with Ghruta, Taila, Vasa.",
+
+researchUpdates: "Clinical study in 24 Amavata patients over 8 weeks comparing Shiva Guggulu (6 g/day) and Simhanada Guggulu (6 g/day) showed better results with Simhanada Guggulu (Pandey SA et al., Ayu 2012). In vitro study showed significant alpha-amylase inhibition and antioxidant activity (Kumar et al., J. Herbal Drug 2013).",
+
+notes: "Phenols/polyphenols, alkaloids, flavonoids, terpenoids, sterols, resins, gallic acid, guggulsterones, quercetin, carotenoids, tocopherols, phytosterols, phospholipids. Cooked in an iron vessel (Lauha patra)."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Yogaraja Guggulu (AFI-Part 1, Page 69) - Ref: मै.र.आम. 29/156-159; मै.र.आम. 155-157",
+
+shloka: "चित्रकं पिप्पलीमूलं धमानी कारवी तथा विडङ्ङ्गन्यजमोदा च जीरर्क सुरदारु च चच्येला सैन्धवं कुष्ठं रास्नागोक्षुरधान्यकम् । त्रिफला मुस्तकं व्योर्ष स्वगुशीरं घवाग्रजम् तालीश पत्रे पत्रच श्लक्ष्ण चूर्णानि कारयेत्। यावन्येतानि चूर्णानि तावन्मात्रान्तु गुग्गुलुम् ॥ सम्पर्धा सर्पिषा गार्ड स्निग्धे भाण्डे निधापयेत् (भै.र.आम. 29/156-159)\nअतो मात्रा प्रयुञ्जीत यचेष्टाहारवानपि ।। योगराज इति ख्यातो थोगोऽयममृतोपमः । आमवाताट्यवातादीन कृमि दुष्ट",
+
+ingredients: "Chitraka Mula, Pippalimula, Yavani, Krishna Jiraka, Vidanga, Ajamoda, Jiraka, Devadaru, Chavya, Ela, Saindhava Lavana, Kustha, Rasna, Gokshura, Dhanyaka, Triphala, Musta, Trikatu, Twaka, Ushira, Yavakshara, Talisapatra, Patraka, Shuddha Guggulu, and Ghrita.",
+
+method: "Prepare fine powder of all ingredients separately and mix thoroughly. Melt Shuddha Guggulu in a vessel with a little water, add the fine powder mixture and a little Ghrita, make 1 gm pills uniformly, and store in an unctuous vessel.",
+
+matra: "One pill twice daily (clinical study also cites 500 mg TID)",
+
+indications: "Amavata, Adhyavata, Krimi, Dustavrana, Pliha, Gulma, Udara, Anaha, Arsha, Vata Roga, Sandhigata Vataroga, Majjagata Vataroga, Agnidipana, Tejovruddhi, and Bala Vruddhi.",
+
+anupana: "Rasna Saptaka Kwatha, Lasuna Swarasa, Madhu (lukewarm water after food in clinical study).",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "Guggulu review notes triglyceride modulation and skin wrinkle reduction effects (Jain A & Gupta VB, Indian J. Tradit. Knowl. 2006). 12-week clinical study in 120 osteoarthritis patients using Yograj Guggulu (500 mg TID with lukewarm water after food) with Gandharvahasta Taila and Dhanwantra Taila showed significant improvement in osteoarthritis features without significant changes in TLC, DLC, ESR, RFT, or LFT (Makhija D et al., JRAS 2018).",
+
+notes: "Guggulsterones, herbal actives across Trikatu/Triphala/Rasna/Gokshura/etc.; predominantly Katu/Tikta/Kashaya rasa and Ushna virya."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Chyavanaprashavaleha (AFI Part 1 page 3) - Ref: च.चि. 1/1/62-74; च.चि. 1/1/70-74",
+
+shloka: "बिल्वोऽग्निमन्यः श्योनाकः काश्मर्यः पाटलिर्बला । पर्यातस्रः पिप्पल्यः श्वदंष्ट्रा बृहतीद्वयम् ॥ शृङ्गी तामलकी द्राक्षा जीवन्ती पुष्करागुरु अभया चामृता ऋ‌द्धिर्जीवकर्षभकौ शठी ॥ मुस्तं पुनर्नवा मेदा सैला चन्दनमुत्पलम् । विदारी वृषमूलानि काकोली काकनासिका ॥ एषां भागाञ्छतान्यामलकस्य पलोन्मितान् च। पञ्च दद्यात्तदैकध्ये जलद्रोणे विपाचयेत् ॥ ज्ञात्वा गतरसान्येतान्यौषधान्यथ तं रसम् तच्चामलकमुद्धत्य निष्कुलं तैलसर्पिषोः ॥ पल‌द्वादशके भृष्ठा दत्त्वा चार्थतुलां भिषक्",
+
+ingredients: "Kwatha Dravya (33 drugs) 1 Pala (48 gm) each: Bilwa, Agnimantha, Shyonaka, Kashmarya, Patala, Bala, Shalaparni, Prishniparni, Mudgaparni, Mashaparni, Pippali, Shvadamshtra, Brihati, Tamalaki/Kantakari, Karkatshringi, Bhumyamalaki, Draksha, Jivanti, Pushkaramula, Aguru, Abhaya, Amrita, Riddhi, Jivaka, Rishabhaka, Shati, Musta, Punarnava, Meda, Bala, Chandana, Utpala, Vidari, Vrusha roots, Kakoli, Kakanasa; plus 500 fruits of Amalaki; 1 Drona (12.288 L) water; 12 Pala (567/576 gm) Ghrita & Tila Taila (6 Pala Ghrita + 6 Pala Taila); half Tula (2.400 kg) sugar candy (Matsyandika); after cooling: 6 Pala (288 gm) Madhu, 4 Pala (192 gm) Tugaksiri, 2 Pala (96 gm) Pippali, 1 Pala (48 gm) each of Twak, Ela, Patra, Nagakeshara/Keshara.",
+
+method: "Boil the drugs and 500 Amalaki fruits in 1 Drona water (reduced to 1/4th); remove seeds from Amalaki, fry pulp in 12 Pala Ghrita and Tila Taila, add to decoction/paste with half Tula sugar candy and cook to Lehya consistency. When cooled, stir in Madhu, Tugaksiri, Pippali, Twak, Ela, Patra, and Keshara.",
+
+matra: "12–24 gm",
+
+indications: "Kasa, Shwasa, Kshataksheena, Vruddhana Balanam Anga Vardhana, Svarakshaya, Uroroga, Hrudroga, Vatashonita, Pipasa, Mutradosha, Shukra Dosha; promotes Medha, Smruti, Kanti, Anamayatva, Ayu, Indriya Bala, Agni, Varna, Pavana Anuloma, and Rasayana rejuvenation.",
+
+anupana: "Godugdha.",
+
+sevanaKala: "Twice daily (also described with Kuti Praveshika Rasayana context).",
+
+researchUpdates: "Review on Phyllanthus emblica / Chyavanaprasha notes regular 3–6 month consumption in children supports immunity, physical fitness, stamina, and quality of life (Pranada T et al., Front. Pharmacol. 2023). Two-arm randomized open-label multicenter study in 351 healthy children showed statistically significant improvement in Quality of Life Enjoyment and Satisfaction Questionnaire vs. control (Gupta A et al., Anc. Sci. Life 2017).",
+
+notes: "Amalaki vitamin C, polyphenols, flavonoids, gallic acid, protocatechuic acid, catechin, caffeic acid, vanillic acid, chlorogenic acid, syringic acid, rutin, ferulic acid. Includes Kuti Praveshika rejuvenation narrative of Sage Chyavana."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Dadimavaleha (Y.R. Jwaratisaradhyaya) - Ref: यो.र. 156-159; यो.र. 156-160",
+
+shloka: "दाडिमादिफलप्रस्थचतुप्रस्थजने चतुर्भागकषायेस्मिन्नार्कराप्रस्थमेव नागरं पिप्पली मूलं कणा धान्यक दीप्यर्क। जातीफले जातीपत्रे मरिचं जीरके तुगा विजया निम्बपत्रे समंर्ग कूट शाल्मली। पृथक पर्ल ॥ मधुन प्रस्थ सर्वले विपाचयेत् । (यो.र. 156-159)\nदाडिम्वलेहकंनाम ज्वरातिसारनाशनं आमरक्तचामशूलंमान्दयशोफक्षयापर्छ धातुलीनं घातुगतमश्विभ्यांनिर्मितं पुरा",
+
+ingredients: "Dadima - 768 gm, water - 3072 ml (reduced to 1/4th), Sharkara - 768 gm; 48 gm (Pala) each of Shunthi, Pippali mula, Maricha, Dhanyaka, Dipyaka, Jatiphala, Jatipatra, Jiraka, Tuga, Vijaya, Nimba Patra, Samanga, Shalmali, Aralu, Ativisha, Patha, Lavanga; Madhu - 768 gm and Ghruta.",
+
+method: "Take Dadima with 4 parts water and decoct to 1/4th; add Sharkara and other ingredients one by one, mix well, cook to Avaleha consistency, cool down, add Madhu last, and store in airtight container.",
+
+matra: "6–12 gm",
+
+indications: "Jwaratisara, Ama Raktatisara, Ama Shula, Mandagni, Shopha, Kshaya, Dhatulina/Dhatugata conditions.",
+
+anupana: "Water.",
+
+sevanaKala: "2–3 times.",
+
+researchUpdates: "Single case study on Dadimavaleha in Garbhini Pandu (anemia in pregnancy) given as syrup 20 ml BID for 3 months reported Hb increase of 1.3 gm/dl (Pushkaraj Vd et al., Int. J. Sci. Res. 2018).",
+
+notes: "Tannins, piperine, gingerol, cuminin, cinnamaldehyde, eugenol, etc.; Madhura/Amla/Kashaya/Katu rasa. Attributed as originally formulated by Ashwini Kumaras (अश्विभ्यांनिर्मितं पुरा)."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Panchagavya Ghrita (AFI Part 1 Page 90) - Ref: अ.हृ.उ. 7/18",
+
+shloka: "गोमय स्वरस क्षीर दधिमूत्रैः शुतं हविः (अ.हृ.उ. 7/18)\nअपस्मारज्वरोन्मादकामलान्तरकर पिवेत् ॥ (अ.हृ.उ. 7/18)",
+
+ingredients: "Gomaya Swarasa, Go Dugdha, Go Dadhi, Go Mutra (each 3072 ml) and Go Ghruta (768 gm).",
+
+method: "Cook Go Ghruta with Gomaya Swarasa, Go Dugdha, Go Dadhi, and Go Mutra as per Ghrita Paka method.",
+
+matra: "12 gm",
+
+indications: "Apasmara, Jwara, Unmada, Kamala.",
+
+anupana: "Ushna Dugdha and Jala.",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "Animal study at 2.5, 5, and 10 gm/kg showed significant memory enhancement in Morris Water Maze test (Pandey A & Pawar MS, IJSRP 2015). 12-month clinical trial in 30 Bal Apasmara (pediatric epilepsy) patients showed statistically significant improvement in convulsion frequency and duration without complications (Jagtap AR & Dandekar AS, Ayushdhara 2015).",
+
+notes: "Go-ghruta (vitamins A, D, E, K, phospholipids, free fatty acids, sterols, butyric/capric/oleic/myristic acids), Go-dugdha, Dadhi, Gomaya, Gomutra components."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Brahmi Ghrita (AFI Part I Page 93) - Ref: अ.हृ.उ. 6/23-25",
+
+shloka: "प्रस्थौ स्वरसाद् ब्राह्मया घृतप्रस्थं च साधितम् । दन्तीशड्ङ्खपुष्पीनृपडुमैः ससप्तला व्योषश्यामात्रिवृत्त कृमिहरैः कल्कितैरक्षसाम्मितैः । पलवृद्धया प्रपुञ्जीत पर मात्रा चतुष्पलम् ॥ (अ.हृ.उ. 6/23-25)\nउन्याद कुष्ठापस्मारहर वन्ध्यासुतप्रदम् । यस्वरस्मृतिमेघाकृद् धन्यं ब्राहमीघृतं स्मृतम् ॥ (अ.हृ.उ.)",
+
+ingredients: "Brahmi Swarasa 1,536 ml, Ghruta 768 gm; Shunthi, Maricha, Pippali, Trivruta, Danti, Shankapuspi, Aragvadha, Saptala, and Vidanga (each 12 gm).",
+
+method: "Prepare Ghrita from Brahmi Swarasa and Ghruta with Kalka of Shunthi, Maricha, Pippali, Trivruta, Danti, Shankapuspi, Aragvadha, Saptala, and Vidanga.",
+
+matra: "12 gm (verse also notes escalating dose by 1 Pala up to max 4 Pala)",
+
+indications: "Apasmara, Unmada, Vandhatva, Kushta, Vak Swara Bhanga, Smruti Kshaya, Medhakara, Daurbalya Nashaka.",
+
+anupana: "Ushna Dugdha, Jala.",
+
+sevanaKala: "Twice daily.",
+
+researchUpdates: "Animal study in normal rats showed learning and memory enhancement analogous to piracetam; Bacopa monnieri prolonged use noted to elevate cerebral glutamic acid and transiently increase GABA (Yadav KD et al., Ayu 2014). Randomized placebo-controlled clinical trial in 20 depression patients showed moderate improvement in 50% and mild in 35% with statistically significant overall effect (Deole Y & Chandola HM, Ayu 2008).",
+
+notes: "Tannins, phlobatannins, saponins, steroids, flavonoids, cardiac glycosides, phenols, carbohydrates, alkaloids; neuro-modulatory activity of Bacopa monnieri. Verse mentions dose progression up to 4 Pala."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Narayana Taila (AFI Part I Page 138) - Ref: मै.र. 26/332-336; मै.र. 26/337-342",
+
+shloka: "बिल्वाग्निमन्यश्योनाकपाटलापारिभद्रकम् प्रसारण्यश्चवगन्धा च वृहती कण्टकारिका ॥ बला चातिबला चैव श्वदंष्ट्रा सपुनर्नवा । एषां दशपलान् भगांश्चतुर्दोणेऽम्भसः पचेतः ॥ पादशेष परिस्त्राव्य तैलपात्रं प्रदापयेत् शतपुष्पा देवदारु मांसी शैलेयकं वचा चन्दनं तगरं कुष्ठमेला पर्णी चतुष्टयम् ॥ रास्ना तुरगगन्धा च सैन्धवं सपुर्नर्नवम् ॥ एषां द्विपलिकान् भागान् पेषपित्वा विनिक्षिपेत् शतावरीरसचैव तैल तुल्यं प्रदापयेत् ॥ आर्ज वा यदि वा गव्यं क्षीरं दद्याच्युतुर्गुणम् । (भै.र. 26/332-336)\nपाने वस्ती तथाऽभ्यङगे भोज्ये चैव",
+
+ingredients: "Kwatha Dravya (each 10 Pala): Bilva, Agnimantha, Shyonaka, Patala, Paribhadra, Prasarini, Ashwagandha, Brihati, Kantakari, Bala, Atibala, Gokshura, Punarnava; Water 4 Drona (reduced to 1/4th); Tila Taila 1 Patra (1 Adhaka); Kalka Dravya (each 2 Pala): Shatapuspa, Devadaru, Jatamamsi, Shaileyaka, Vacha, Chandana, Tagara, Kushta, Ela, Prisniparni, Shaliparni, Mudgaparni, Masha Parni, Rasna, Ashwagandha, Saindhava Lavana, Punarnava; Drava Dravya: Shatavari Swarasa equal to Taila, and Gokshira or Aja Kshira 4 times Taila.",
+
+method: "Decoct Kwatha Dravyas (10 Pala each) in 4 Drona water to 1/4th and strain; add Tila Taila (1 Adhaka), Kalka paste (2 Pala each), Shatavari Swarasa (equal to oil), and Go/Aja Kshira (4x oil) and cook to Taila Paka.",
+
+matra: "6 gm for Pana; Abhyanga, Basti, Nasya depended on requirement.",
+
+indications: "Panguvata, Pitha Sarpi, Adhobhagavata, Shiramadhyagata Vata, Manyastambha, Hanu Stambha, Danta Roga, Galagraha, Shosha, Kshinindriya, Kshina Shukra, Jwara Kshaya, Badhira, Lallajihva, Mandamedha, Alpa Praja Nari / Vandhya, Vrushana Vata, Antra Vruddhi.",
+
+anupana: "Ushnajala and Dugdha.",
+
+sevanaKala: "Abhyanga, Basti, Nasya prayoga depend on condition.",
+
+researchUpdates: "Clinical study in anovulatory factor comparing Nasya (n=12) and Matra Basti (n=12) with Narayana Taila showed Matra Basti yielded better results than Nasya (Donga KR et al., Ayu 2013).",
+
+notes: "Multi-herb Vata-shamaka and Brimhana phytoconstituents across Dashamoola/Baladi/Shatavari/Ashwagandha/Tila Taila. Applicable across Pana, Abhyanga, Basti, and Nasya routes."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Neelibhringadi Taila (AFI Part Page 139)",
+
+shloka: "नीली भूङ्ङ्गलताशतक्रतुलता धात्री फलार्ना रसे। क्षीरैराजकनालिकेरमहिषी घेनूदभवैस्साधितम् ॥ तैलं तत्पयसैव पिष्टलुलितैर्यष्टयाहवगुञ्जानैः । केशान् सञ्जनयेत्तलेऽपि कग्योगम्नामकेशं शिरः ॥",
+
+ingredients: "Nili Swarasa, Bhringaraja Swarasa, Shatakratulata, Amalaki Swarasa, Ajakshira, Narikela Kshira, Mahisha Kshira, Go Dugdha, Tila Taila (each 768 gm); Yashti, Gunja Mula, and Daruharidra (32 gm each).",
+
+method: "Prepare Taila processed with Nili, Bhringaraja, Shatakratulata, and Amalaki juices, Ajakshira, Narikela Kshira, Mahisha Kshira, Go Dugdha, Tila Taila, and Kalka of Yashti, Gunja Mula, and Daruharidra.",
+
+matra: "Depends on condition.",
+
+indications: "Keshapata, Palitya; acts as Keshya.",
+
+sevanaKala: "Depends on condition.",
+
+researchUpdates: "Pharmacological notes cite anti-inflammatory, antioxidant, antihelminthic activity of Indigofera tinctoria/tectoria, antioxidant activity of Amalaki, and antifungal/antioxidant activity of Madhuyasti supporting Keshya action.",
+
+notes: "Anti-inflammatory, antioxidant, antihelminthic, antifungal actions across Nili, Amalaki, and Madhuyasti. Contains Gunja Mula and multiple milk types (Aja, Narikela, Mahisha, Go)."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Panchaguna Taila (AFI-Part II, Page 145) - Ref: सहस्रयोग, तैल. 38",
+
+shloka: "(सहस्रयोग, तैल. 38)",
+
+ingredients: "Haritaki, Amalaki, Bibhitaki, Nimba Patra, Nirgundi Patra, Water, Tila Taila, Madhuchechisthta, Sarala, Shila Rasa, Rala, Shuddha Guggulu, Karpura, Tarpina Taila, Nilagiri Taila, and Kejoputi Taila.",
+
+method: "Prepared as a Taila formulation incorporating the listed herbal decoction/ingredients, Tila Taila, Madhuchechista, resins/waxes, and essential oils.",
+
+matra: "External use.",
+
+indications: "Sandhigata Vata, Karna Shula, Vranaopachara.",
+
+notes: "Tikta/Kashaya/Katu/Madhura rasa and Ushna/Tikshna/Sukshma actions across components. Includes modern/volatile oils like Tarpina Taila, Nilagiri Taila, and Kejoputi Taila for external application."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Aravindasava (AFI Part I page 7) - Ref: मै.र.बाल. 71/162-166; मै.र. बाल/165",
+
+shloka: "अरविन्दमुशीरच काश्मरी नीलमुत्पलम् । मञ्जिष्ठैला बलामांसीरम्बुदं सारियां शिवम् ॥ विभीतक बधाधात्रीः शटीं श्यामां सनीलिनीम् । पटोलं पर्पटं पार्थ मधुकं मधुकं मुराम् ॥ पलमानेन संग्रा द्राक्षायाः पल विंशतिम् । धातकीं षोडशपलां जल द्रोणद्वये क्षिपेत् ॥ शर्करायास्तुलां तन्त्र तुलाद्ध माक्षिकस्य च। मासं संस्थापयेद भाण्डे मृत्तिकापरिनिर्मिते ॥ (भै.र.बाल. 71/162-166)",
+
+ingredients: "Draksha - 88 gm (verse mentions 20 Pala), Dhataki Pushpa - 640 gm (verse mentions 16 Pala), Sugar - 4 kg (1 Tula), Madhu - 2 kg (half Tula), Water - 24.48 L (2 Drona); Prakshepaka Dravya (each 40 gm / 1 Pala): Aravinda, Ushira, Gambhari, Nilotpala, Manjistha, Ela, Balamula, Jatamasi, Musta, Sariba, Bibhitaki, Vacha, Amalaki, Shati, Haritaki, Priyangu Phala, Nilimala, Patola Patra, Parpata, Arjuna Twaka, Madhuka, Yastimadhu, Mura.",
+
+method: "Combine water, Dhataki Pushpa, Draksha, Sharkara, Madhu, and Prakshepaka Dravyas in an earthen pot (Mrittika bhanda) and keep for 1 month for fermentation (Sandhana).",
+
+matra: "3 to 12 ml",
+
+indications: "All types of Bala Roga; Balakara, Pustikara, Agnivardhaka, Ayushya, and Graha Doshahara.",
+
+anupana: "Jala.",
+
+sevanaKala: "After food.",
+
+notes: "Madhura/Tikta/Kashaya rasa and predominantly Shita virya across herbs. Fermented for 1 month in an earthen vessel."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Ashokarishta (AFI Part I page 8) - Ref: मै.र.स्त्री 114-116; मैं.र.स्त्री/117",
+
+shloka: "बांकाय तुलामेकाञ्चनुद्रोणे जले पच्चेत् । रसे पूते शीते पलशतद्वयम् ॥ वात् गुडस्य घातक्याः पलषोडशिर्क मतम् मारी मुस्तकं शुण्ठी दाब्क्युत्पलफलत्रिकम् ॥ जीरके वासां चन्दनच विनिक्षिपेत । चूर्णयित्वा पलांशेन ततो भाण्डे निधापयेत ॥ (भै.र. स्त्री 114-116)\nमासाददूर्ध्व चर्ध्व पीत्वनै मसम् दररुजांजयेत्। ज्वरच रक्तपि",
+
+ingredients: "Kwatha Dravyas: Ashoka Twaka (1 Tula) and water (1 Drona, reduced to 1/4th); Sandhana Dravya: Guda (200 Pala) and Pushpa (16 Pala); Prakshepaka Dravya (each 1 Pala): Krishna Jiraka, Musta, Shunthi, Daruharidra, Utpala, Amalaki, Haritaki, Vibhitaki, Amarasthi Majja, Dhataki Jiraka, Vasa, and Shweta Chandana.",
+
+method: "Prepare Kwatha of Ashoka Twaka reduced to 1/4th by boiling, filter and cool; add Guda, Dhataki Pushpa, and powdered Prakshepaka Dravyas, seal mouth properly, and keep in a vessel for fermentation.",
+
+matra: "12–24 ml",
+
+indications: "Asrigdara Ruja, Jwara, Raktapitta, Arsha, Mandagni, Arochaka, Meha, and Shotha.",
+
+anupana: "Jala.",
+
+sevanaKala: "After Food.",
+
+researchUpdates: "Clinical study in 51 women with mild-to-moderate menopausal syndrome using Ashokarishta, Ashwagandha Churna, and Praval Pishti showed favorable results on somatic and psychological symptoms (Modi MB et al., Ayu 2012).",
+
+notes: "Saraca asoca bark reported to contain flavonoids, tannins, steroids, glycosides, steroidal glycosides, and volatile oils; predominantly Kashaya/Tikta rasa."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Kumaryasava (AFI Part I page 10) - Ref: शा.म. 10/18-24; शा.म. 10/25-27",
+
+shloka: "सपुक्व रस सशं दुधंकुमार्या : पत्रमाहरेत। यत्नेन रसमादाय पात्रेपाषाण मन्‌मये ॥ द्रोणेगडुतलु वंदत्त्वा घतृ भाण्डेनि धापयेत। माक्षि कं पक्वलोहेच तास्मि न्नर्घतर्घ लु वंक्षि पेत् ॥ कटुत्रि लवङ्गं च चातर्जु र्जातकमेव च ॥ चि त्रकं पि प्पली मलू ंवि डङ्गगजपि प्पली। चवि कं हपषु धान्यंक्रमकुं कटुरोहिणी ॥ मस्ता फलत्रि के रास्ना देवदारु नि शा‌द्वायम मर्वा र्वा मधरुसा दन्तीमलू पष्‌कर सम्भवम २॥ शतपष्पा हि ड्ड्ङ्घपत्री आकल्लकमटुिटिङगणम २। पनु र्नवर्न वयंलोधं धातुमाक्षि क मेव च",
+
+ingredients: "Kumari Patra Swarasa, Guda, Madhu, Dhataki (384 gm in table / 8 Pala in verse), Lauha Bhasma, Tamra Bhasma, Makshika Bhasma (24 gm in table), Katutrika, Lavanga, Jatiphala, Chaturjata, Chitraka, Pippalimula, Vidanga, Gajapippali, Chavya, Hapusha, Dhanyaka, Kramuka, Katurohini, Musta, Triphala, Rasna, Devadaru, Nisha, Daruharidra, Murva, Madhuyasti, Danti Mula, Pushkaramula, Bala, Atibala, Kapikacchu, Gokshura, Shatapushpa, Hingu Patri, Akarkarabha, Utangana, Shweta Punarnava, Rakta Punarnava, Lodhra, Pushkara.",
+
+method: "Collect Kumari Patra Swarasa in a stone/earthen vessel, add Guda, Madhu, Dhataki, processed Lauha/Tamra/Makshika Bhasma, and Prakshepaka/herbal drugs as per Asava fermentation procedure.",
+
+matra: "12–24 ml (clinical study cites 15 ml mixed with 1 Ratti Tankana Bhasma)",
+
+indications: "Agnimandya, Paktishula, Parinama Shula, Udavarta, Mutrakruccha, Prameha, Raktapitta, Apasmara, Shukradosha, Krimiroga, Smrutikshaya, Daurbalya, Udara, Karshya, Kshaya, Aruchi, Vaivarnya.",
+
+anupana: "Water.",
+
+researchUpdates: "Randomized controlled study in 30 PCOD patients with Anartava comparing groups with Kumaryasava 15 ml + 1 Ratti Tankana Bhasma for 2 months showed significant improvement in subjective parameters (Devi BV & Asokan, GJRA 2022).",
+
+notes: "Contains copper and iron components (Tamra/Lauha/Makshika) and multi-herb actives. Includes mineral Bhasmas (Lauha, Tamra, Makshika) alongside fermented Asava ingredients."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Kutajarishta (AFI Part I page 10) - Ref: मै.र. अतीसार 11",
+
+shloka: "तलु कुटज मलू स्य म धीकार्दद्धतलु अंतथा। मधकू पष्णुप काश्मर्यो र्भा गान्दशपलोन्ति वन्॥ चतद्वोणेऽम्भसः पक्त्या द्रोणचवै ववशषिषितम । धातक्या वि शं ति पलंगडुस्य च तलु संक्षि पेत ॥ मासमात्रेस्थि तो भाण्डे कुटजारि ष्वसजिं जितः। (भै.र. अतीसार 11)\nवान्प्रक्रमयेत्सर्वा न्कुर्या तीक्ष्णं धनञ्जयम । दर्वार्वाचेग्रहणीं हन्ति रक्तातीसारमवणम ॥",
+
+ingredients: "Kutaja Mula (1 Tula), Draksha (half Tula), Madhuka Pushpa (10 Pala), Gambhari (10 Pala), water (4 Drona reduced to 1 Drona), Dhataki (20 Pala), and Guda (1 Tula).",
+
+method: "Boil Kutaja Mula, Draksha, Madhuka Pushpa, and Gambhari in 4 Drona water reduced to 1 Drona; add Dhataki and Guda and keep in a vessel for one month for fermentation.",
+
+matra: "12–24 ml",
+
+indications: "Jwara, Grahani, Raktatisara, Agnimandyahara.",
+
+anupana: "Jala.",
+
+researchUpdates: "Review on Holarrhena antidysenterica notes anti-diarrheal, anti-inflammatory, analgesic, antioxidant, anti-hemorrhoidal, and CNS stimulant activities (Snehadri Sinha et al., J. Pharm. Res. 2013). Experimental amoebiasis study showed lowered peripheral 5-HT reducing E. histolytica virulence (Dinesh Chandra et al., Anc. Sci. Life 1988). Clinical study in Grahani (12 Kutajarishta vs. 8 Kutajavaleha for 21 days) showed significant improvement in cardinal symptoms (Shingadiya RK et al., EJPMR 2015).",
+
+notes: "Holarrhine, kurchamide, kurchemine, holantidine/conessine-group alkaloids of Kutaja."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Gandhakadya Malahara (AFI-Part II, Page 165) - Ref: र.त. 8/63-65",
+
+shloka: "सिक्थ तलै सवुिविमलं रसतोलक सम्मि तम। गन्धकं गिरि सि न्दरुं तोलकार्दधमि तंपथ् क् ॥ टङ्कर्ण घनसारं च पथ् क्माष‌द्वयोन्मि तम । दत्वा सम्मेल्य यत्नेन काचकुप्यांनि धापयेत् ॥ मतो मलहरोऽयंतुगन्धकाद्य",
+
+ingredients: "Siktha Taila (1 Tola), Shuddha Gandhaka (half Tola), Girisindura (half Tola), Shuddha Tankana (2 Masha), Karpura (2 Masha).",
+
+method: "Mix Siktha Taila, Shuddha Gandhaka, Girisindura, Shuddha Tankana, and Karpura carefully and store in a glass jar (Kachakupi).",
+
+matra: "External application.",
+
+indications: "Pamahara (Pama / skin conditions); also noted in one-month single case study in Padadari and antimicrobial study against P. mirabilis and P. acne.",
+
+sevanaKala: "2–3 times for application.",
+
+researchUpdates: "One-month single case study in Padadari showed high effectiveness (Leena KC et al., Kerala J. Ayurveda 2022). Antimicrobial study showed activity against P. mirabilis and P. acne (Gigi N & Chaitra LV, JAIMS 2021).",
+
+notes: "S, HgO, Na2B4O7, terpenoids, alkaloids, flavonoids, tannins, steroids; antimicrobial and Twak Vikara action. Contains Girisindura (HgO) and Tankana; for external topical application only."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Lepa Guti (AFI Part III page 232)",
+
+ingredients: "Shuddha Guggulu, Haridra, Triphala Kwatha, Punarnava, Lodhra, Chitraka, Shunthi, Gomutra.",
+
+method: "Prepared as a Lepa / Guti formulation with Shuddha Guggulu, Haridra, Triphala Kwatha, Punarnava, Lodhra, Chitraka, Shunthi, and Gomutra (details truncated in snippet).",
+
+matra: "External application.",
+
+indications: "Amavata, Shotha, Vruddhi Roga, Gandamala, Arbuda, and Yoniroga Nashaka.",
+
+researchUpdates: "Pharmaceutical study on dosage form modification of Lepa Guti into a gel formulation noted topical compatibility and utility in wounds (Gandhi AJ et al.).",
+
+notes: "Katu/Tikta/Kashaya/Madhura rasa and Ushna/Ruksha/Laghu/Tikshna properties across ingredients. Extracted snippet is partially truncated at the bottom of the PDF."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchi Swarasa (Sha. Sam. Ma. Kh. Chp 1/7, Page 138)",
+
+shloka: "अमृताया रसः क्षौद्रयुक्तः सर्वप्रमेहजित् । (शा.म. 1/7)",
+
+ingredients: "Amruta (Guduchi) Swarasa, Kshaudra (Madhu/Honey)",
+
+method: null,
+
+matra: "Ardha Pala (2 Tola - 20 ml)",
+
+indications: "All kinds of Prameha",
+
+anupana: "Madhu (honey)",
+
+sevanaKala: "Pratakala (morning)",
+
+pathyapathya: "According to Roga (disease)",
+
+researchUpdates: "Pre-clinical: Anti-cancer/anti-tumour, anti-diabetic and hyperglycaemic, anti-inflammatory activity; normalizes altered liver function. Clinical: Open-label study on 30 children (aged 6-8 yrs) showed Guduchi juice is effective and safe for children's growth compared to NCHS standard growth chart (Patil YR, IJRAP 2012; 3(1): 77-79).",
+
+notes: "Rasa: Tikta; Guna: Guru; Virya: Ushna; Vipaka: Madhura. Karma/Uses: Vatahara, Amahara, Sangrahi, Hridya, Balya, Medhya, Vatapittahara, Medohara, Dipaniya, Rasayani, Vayasthapaniya, Kamalahara, Pramehahara, Kandughna, Visarpahara, Kasahara, Dahaprashamana, Krimighna, Chardhighna, Panduhara, Jwarahara."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchyadi Churna (B.R. Pleehayakrut Rogadhikara, 12-14)",
+
+shloka: "गुड्डुच्यतिविषा शुण्ठी भूनिम्बयवतिक्तकम् । मुस्ताकणा यवक्षारः कासीसं भ्रमरातिथिः ।। एतेषां समभागेन चूर्णमेव विनिक्षियेत् । (भै.र. प्लीहायकृतरोगा, 12-14)",
+
+ingredients: "Powdered Guduchi, Ativisha, Shunthi, Bhunimba, Kirata Tiktakam, Musta, Kana (Pippali), Yavakshara, Kasisa, bark of Champaka (all in equal quantity)",
+
+method: "Powder all ingredients in equal quantity and mix together.",
+
+matra: "3 grams daily",
+
+indications: "Yakrut Pleeha Roga (enlargement of liver and spleen), Pandu Roga (anaemia), Agnimandya (loss of appetite), Arochaka (anorexia), Ashta Jwara (8 types of fever), difficult & simple fevers, fever from vitiated water and Viruddha Ahara (incompatible foods).",
+
+anupana: "Lukewarm water (fresh water in clinical study)",
+
+sevanaKala: "Daily",
+
+pathyapathya: "Pathya: Langhana, Rakta Shali, Yava, Lashuna, Haritaki, Laghu Tikta Dravya Sevana. Apathya: Dhumapana, Divaswapna, Ushna, Lavana Yukta Ahara.",
+
+researchUpdates: "Clinical study by Prakash S & Rain NP on 20 patients with infective hepatitis showed significant symptom relief and normalization of altered liver function tests when given orally for 4 weeks with fresh water.",
+
+notes: null
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchi Kwatha (B.R. Jwara 420)",
+
+shloka: "जीर्णज्वरे पिप्पली चूर्ण संयुक्तः क्वाथश्छिन्नरुहोद्भवः कफध्वंसी ।। (भै.र. ज्वर. 420)",
+
+ingredients: "Guduchi Swarasa/Kwatha and Pippali Churna",
+
+method: null,
+
+matra: "50 ml (100 ml Guduchi & Pippali decoction in COVID-19 clinical study)",
+
+indications: "Jeerna Jwara (chronic fever), Jwara",
+
+anupana: "Pippali Churna",
+
+sevanaKala: null,
+
+pathyapathya: null,
+
+researchUpdates: "Analytical: Shows presence of saponin, glycosides, protein, and carbohydrates/starch (Verma A et al., J Ayu Herb Med 2016; 2(4): 125-130). Clinical: 100 ml Guduchi & Pippali decoction in mild-to-moderate COVID-19 reduced hospital stay and improved recovery period better than standard care (Kataria S et al., J Ayurveda Integr Med 2022; 13(2): 100454).",
+
+notes: "Kaphadhwamsi."
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchi Hima (B.R. Chardi Rogadhikara, 16)",
+
+shloka: "कृतं गुडूच्या विधिवत् कषायं हिम संजितम् । तिसृष्वपि भवेत्पथ्यं माक्षिकेण समायुतम् ।। (भै.र. छर्दि, 16)",
+
+ingredients: "Guduchi, Makshika (honey)",
+
+method: "Prepare Hima (cold infusion) of Guduchi as per classical method and mix with Makshika (honey).",
+
+matra: "50 ml",
+
+indications: "Chardi (vomiting) caused by any of the three Doshas",
+
+anupana: "Makshika (honey)",
+
+sevanaKala: "Muhurmuhu (frequently)",
+
+pathyapathya: "Pathya: Lajamanda, Purana or Shastika Shali, Yava, Godhuma, Madhu, Mamsa Rasa, Langhana, Snana, Amra, Badara etc. Apathya: Nasya, Basti, Bhaya, Udvega, Viruddha Anna, Dantadhavana, Vyayama etc.",
+
+researchUpdates: "Pre-clinical: Contains alkaloids, flavonoids, saponins, steroids, triterpenoids, phenolics, tannins; shows antioxidant and hepatoprotective potential in Swiss albino mice (Kaushik A et al., Phcog Mag 2017; 13: 5658-62). Clinical: Guduchi Sheet Kashaya showed statistically significant results (P<0.001) in 40 patients with Garbhini Chhardi (Manisha Gupta et al., 2015-2018).",
+
+notes: null
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchi Ghana (Samshamani Vati) (AFI Part II, Page 183)",
+
+shloka: null,
+
+ingredients: "Guduchi (1 part), Water (4 parts)",
+
+method: "Add 4 parts water to 1 part Guduchi and reduce by boiling up to 1 part (prepare Ghana/Vati).",
+
+matra: "250 mg, 500 mg",
+
+indications: "Jwara, Pandu Roga",
+
+anupana: null,
+
+sevanaKala: "3-4 times according to Roga and Rogi Bala",
+
+pathyapathya: null,
+
+researchUpdates: "Standardization: Comparative study of Guduchi Churna, Ghan Vati, and Satva (Baghel DS et al., Think India Journal 2019; 22(17): 509-519). Clinical/Prophylactic: CCRAS study in containment zones of Hamirpur, HP (1,165 participants, aged 18-60) given 500 mg on empty stomach for 30 days showed only 0.1% COVID+ incidence; found safe and effective prophylactic (Ministry of AYUSH Technical Dossier, 2022).",
+
+notes: null
+
+},
+
+{
+
+type: "yoga",
+
+name: "Guduchi Satva (AFI Part I, Page 205; Yo. Ra. 1-11/2)",
+
+shloka: "गुडूची खण्डशः कृत्वा कुट्टयित्वा सुमर्दयेत् वस्त्रेण विधृतं तोयं स्रावयेत्तच्छनैः शनैः ।। शुद्धशङ्खनिभं चूर्णमेतत्... (यो.र. 1-11/2)",
+
+ingredients: "Guduchi fresh stem (1 part), Water (4 parts)",
+
+method: "Cut fresh stem into small pieces, smash well, soak in 4x water, macerate thoroughly, keep undisturbed for 12 hrs, decant excess water, collect sediment and dry under shade or direct sun.",
+
+matra: "2 to 4 Ratti (250-500 mg); 5 to 15 Ratti (625 mg-1.8 g); 4 Ratti to 1 Masha (500 mg-1 g); or 2 Masha (2 g)",
+
+indications: "Prameha, Shukramehaghna, Rajayakshma, Raktatisara, Raktapitta, Sushka Pandu, Amavata, Kamala, Hridroga, Jeerna Jwara, Vataodara, Bahu Mutra, Pradara",
+
+anupana: "Madhu and Ksheera",
+
+sevanaKala: "Morning and night",
+
+pathyapathya: "Jwara Varnita Pathya-Apathya should be followed.",
+
+researchUpdates: "Analytical: Seasonal variation study showed max yield in Shishira Ritu and min in Grishma Ritu (Sharma R et al., J Ayurveda Integr Med 2013; 4: 193-7). Clinical: Study on 50 patients (aged 30-70) with Type 2 Diabetes Mellitus given 1 g orally for 50 days with plain water showed definite hypoglycaemic effect, more effective on fasting glucose than post-prandial (Kundu Kumar et al., Int J Ayurveda Pharma Res 2016; 4(6): 32-37).",
+
+notes: "Color: Shweta / Shubhra Shankha Nibham (white); Taste/Rasa: Swadu (sweet) with slight Tikta (bitter); Guna: Shita, Laghu; Virya: Shita (cold potency)."
+
+},
+
+{
+
+WAIT MORE
+
+Got it—I've got everything up through Guduchi Satva and am waiting for the next chunk (WAIT MORE). Send the rest whenever you're ready!
+
+We can do one thing, I will give you the script and you modify the script. I'll paste the script and below that I will paste the HTML that I already have in the GitHub. Will it work?
+
+Yes, that will work—and it's actually a really smart way to handle it, especially since your earlier HTML was built for Google Apps Script (google.script.run and HtmlService), whereas GitHub (e.g., GitHub Pages or a static repo) runs client-side in the browser without a Google Apps Script backend.
+
+When you paste both:
+
+Your script (which holds the formulation data and logic).
+
+Your existing GitHub HTML (so I can see its exact structure, IDs, classes, and any existing script tags or layout).
+
+I'll adapt and wire them together cleanly for GitHub—making sure the data loads reliably in a static web environment without google.script.run errors, keeping your search, transliteration, and display behavior intact, and matching whatever you already have in your GitHub HTML.
+
+Whenever you're ready, paste the script first and then your existing GitHub HTML below it, along with any specific changes or features you want.
+
+No, I mean I have one script and one HTML. HTML is very big because it has so many stuffs. So I have one script. Script is very big, sorry, HTML is small. So I will give you the HTML. Modify the HTML about the looks. Actually the looks is the point that matter. Script contain the data. So we can modify the script anytime, right? So what if I give you the script? I will give you the HTML. You modify the HTML you give. I'll copy the HTML paste and script I would because script is very lengthy now, so I can't paste it here. It will be very complicated for you and me. Better I will just copy the full script from there and paste it directly in the GitHub below the code. What do you think?
+
+That makes total sense—and honestly, that's the cleanest way to do it when the data/script is huge and the HTML/UI is where the visual polish lives.
+
+Here is how that workflow will work smoothly for GitHub:
+
+You paste the HTML (and tell me what visual tweaks or layout changes you want—like styling, spacing, dark/light vibe, cards, search bar, etc.).
+
+I modify and give you the updated HTML, designed to work on GitHub (without Google Apps Script's google.script.run, reading from a global data variable/script you include or paste).
+
+In your GitHub file, you put the modified HTML and either:
+
+Paste your full script/data inside a <script> block (defining the data array/function the HTML expects), or
+
+Keep the data in a separate .js file (like data.js) and load it via <script src="data.js"></script> before the HTML's inline <script>.
+
+Just make sure the variable or function name the HTML reads from matches what your script provides (for example, if your script defines const RASA_FORMULATIONS = [...] or function getRasaFormulations() { return [...]; }, I'll wire the HTML to use that exact name and make sure doGet isn't needed on GitHub).
+
+Go ahead and paste the HTML whenever you're ready, along with whatever look or design changes you have in mind!
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<base target="_top">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>GAVC TVM Hub | Rasa Formulation Search</title>
+
+<style>
+
+:root {
+
+--ink:#392f27;
+
+--muted:#88796b;
+
+--paper:#fbf7f0;
+
+--line:#e8ddce;
+
+--accent:#98734f;
+
+--accent-dark:#795a3d;
+
+--lav:#f1e7d8;
+
+--shadow:0 14px 38px #604b3210;
+
+color-scheme:light;
+
+}
+
+*, *::before, *::after { box-sizing:border-box; }
+
+html,body {
+
+margin:0;
+
+min-height:100%;
+
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Devanagari",sans-serif;
+
+color:var(--ink);
+
+background:#f3ede3;
+
+-webkit-text-size-adjust:100%;
+
+overflow-x:hidden;
+
+}
+
+body { min-height:100dvh; }
+
+.app {
+
+min-height:100dvh;
+
+padding:
+
+max(16px, env(safe-area-inset-top))
+
+max(16px, env(safe-area-inset-right))
+
+max(24px, env(safe-area-inset-bottom))
+
+max(16px, env(safe-area-inset-left));
+
+background:
+
+radial-gradient(ellipse at 12% 0%,#efe4d2 0,transparent 34%),
+
+radial-gradient(ellipse at 100% 100%,#f3e5d6 0,transparent 28%),
+
+#f5f0e7;
+
+}
+
+.shell { width:100%; max-width:920px; margin:0 auto; }
+
+.masthead { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+
+.brand {
+
+display:flex;
+
+align-items:center;
+
+color:var(--accent-dark);
+
+font-size:11px;
+
+font-weight:800;
+
+letter-spacing:.19em;
+
+text-transform:uppercase;
+
+}
+
+.eyebrow {
+
+color:#8b704f;
+
+text-transform:uppercase;
+
+font-size:10px;
+
+letter-spacing:.2em;
+
+font-weight:700;
+
+}
+
+h1 {
+
+margin:6px 0 14px;
+
+font:500 clamp(28px,6.5vw,46px)/1.08 Georgia,"Times New Roman",serif;
+
+letter-spacing:-.03em;
+
+overflow-wrap:anywhere;
+
+}
+
+.search-card,.item-card {
+
+border:1px solid #ffffffd9;
+
+background:#fffdf8e8;
+
+backdrop-filter:blur(12px);
+
+-webkit-backdrop-filter:blur(12px);
+
+border-radius:22px;
+
+box-shadow:var(--shadow);
+
+}
+
+.search-card { position:relative; z-index:3; padding:16px; }
+
+.search-row { display:flex; gap:9px; align-items:center; }
+
+.search-input {
+
+flex:1;
+
+min-width:0;
+
+height:50px;
+
+padding:0 16px;
+
+border:1px solid var(--line);
+
+border-radius:999px;
+
+color:var(--ink);
+
+background:#fffaf2;
+
+font:inherit;
+
+font-size:15px;
+
+-webkit-appearance:none;
+
+}
+
+.search-input::placeholder { color:#a49a8e; }
+
+.search-input:focus { outline:3px solid #e6d5bb; border-color:#cbb394; }
+
+.search-button {
+
+flex:none;
+
+min-width:108px;
+
+height:50px;
+
+padding:0 18px;
+
+border:0;
+
+border-radius:999px;
+
+color:#fff;
+
+background:var(--accent);
+
+font:700 13px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+cursor:pointer;
+
+box-shadow:0 8px 22px #785b3824;
+
+touch-action:manipulation;
+
+}
+
+.search-button:hover { background:var(--accent-dark); }
+
+.search-button:active { transform:scale(0.99); }
+
+.search-button:disabled { opacity:.6; cursor:wait; }
+
+.suggestions {
+
+position:absolute;
+
+top:calc(100% + 6px);
+
+left:0;
+
+right:0;
+
+z-index:20;
+
+display:none;
+
+max-height:min(380px,56dvh);
+
+overflow-y:auto;
+
+-webkit-overflow-scrolling:touch;
+
+padding:6px;
+
+border:1px solid var(--line);
+
+border-radius:16px;
+
+background:#fffdf8;
+
+box-shadow:0 14px 30px #604b321c;
+
+}
+
+.suggestions.open { display:block; }
+
+.suggestion {
+
+display:block;
+
+width:100%;
+
+min-height:48px;
+
+padding:10px 14px;
+
+border:0;
+
+border-radius:11px;
+
+color:var(--ink);
+
+background:transparent;
+
+text-align:left;
+
+cursor:pointer;
+
+touch-action:manipulation;
+
+}
+
+.suggestion:hover,.suggestion.active { background:var(--lav); }
+
+.suggestion-name { display:block; font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+
+.suggestion-sub {
+
+display:block;
+
+margin-top:3px;
+
+color:var(--muted);
+
+font-size:12px;
+
+line-height:1.4;
+
+overflow-wrap:anywhere;
+
+}
+
+.suggestion-tag {
+
+display:inline-block;
+
+margin-top:5px;
+
+margin-right:4px;
+
+padding:2px 8px;
+
+border-radius:999px;
+
+background:var(--lav);
+
+color:var(--accent-dark);
+
+font-size:10px;
+
+font-weight:700;
+
+letter-spacing:.04em;
+
+text-transform:uppercase;
+
+}
+
+.suggestion-empty { padding:12px 14px; color:var(--muted); font-size:13px; }
+
+.status { min-height:22px; margin:16px 4px 12px; color:#8b8590; font-size:13px; line-height:1.4; }
+
+.results { display:grid; gap:14px; }
+
+.item-card { padding:19px; }
+
+.item-head {
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+gap:12px;
+
+padding-bottom:13px;
+
+border-bottom:1px solid var(--line);
+
+}
+
+.item-head > div:first-child { min-width:0; }
+
+h2 { margin:0; font:500 clamp(20px,4.5vw,23px)/1.25 Georgia,"Times New Roman",serif; letter-spacing:-.02em; overflow-wrap:anywhere; }
+
+.subhead { margin:4px 0 0; color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+
+.details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin:15px 0 0; }
+
+.detail { min-width:0; }
+
+dt { color:#8b704f; font-size:10px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; }
+
+dd { margin:4px 0 0; color:#5a545f; font-size:14px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+dd.is-missing { color:#9c9186; font-style:italic; }
+
+.empty {
+
+padding:18px;
+
+border:1px dashed #dfd1bf;
+
+border-radius:16px;
+
+color:var(--muted);
+
+background:#fffdf8c9;
+
+text-align:center;
+
+font-size:13px;
+
+}
+
+
+
+/* Mobile phone ratio framing (keeps tablet/iPad and desktop wide) */
+
+@media (max-width:640px) {
+
+.app {
+
+display:flex;
+
+justify-content:center;
+
+padding:
+
+max(22px, env(safe-area-inset-top))
+
+max(16px, env(safe-area-inset-right))
+
+max(34px, env(safe-area-inset-bottom))
+
+max(16px, env(safe-area-inset-left));
+
+}
+
+.shell {
+
+width:100%;
+
+max-width:430px;
+
+}
+
+.masthead { margin-bottom:16px; }
+
+h1 {
+
+font-size:32px;
+
+line-height:1.12;
+
+margin-bottom:14px;
+
+}
+
+.search-card { padding:12px; border-radius:18px; }
+
+.search-row { gap:8px; }
+
+.search-input { height:46px; padding:0 14px; font-size:16px; }
+
+.search-button { min-width:84px; height:46px; padding:0 14px; font-size:13px; }
+
+.suggestions { max-height:46dvh; border-radius:16px; }
+
+.details { grid-template-columns:1fr; gap:12px; }
+
+.detail { padding-bottom:10px; border-bottom:1px solid #f2e9dc; }
+
+.detail:last-child { padding-bottom:0; border-bottom:0; }
+
+.item-card { padding:16px; border-radius:18px; }
+
+}
+
+
+
+@media (max-width:360px) {
+
+.search-row { flex-direction:column; align-items:stretch; }
+
+.search-button { width:100%; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<main class="shell">
+
+<header class="masthead">
+
+<div class="brand">GAVC TVM ACADEMIC GROUP</div>
+
+</header>
+
+
+
+<section aria-labelledby="pageTitle">
+
+<div class="eyebrow">Rasa Shastra reference</div>
+
+<h1 id="pageTitle">Rasa Formulation Search</h1>
+
+</section>
+
+
+
+<section class="search-card" aria-label="Search Rasa formulations">
+
+<form id="searchForm" autocomplete="off">
+
+<div class="search-row">
+
+<input id="query" class="search-input" type="search" enterkeyhint="search" role="combobox" aria-label="Search Rasa records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Search name, varga, chemical/botanical, shodhana, marana, indication, formulation…" required>
+
+<button id="searchButton" class="search-button" type="submit">Search</button>
+
+</div>
+
+<div id="suggestions" class="suggestions" role="listbox" aria-label="Formulation suggestions"></div>
+
+</form>
+
+</section>
+
+
+
+<p id="status" class="status" role="status" aria-live="polite">Loading Rasa records…</p>
+
+<section id="results" class="results" aria-label="Search results"></section>
+
+</main>
+
+</div>
+
+
+
+<script>
+
+const fieldLabels = [
+
+['name', 'Name'],
+
+['specificVarga', 'Specific Varga'],
+
+['varga', 'Varga'],
+
+['chemicalFormula', 'Chemical Formula'],
+
+['botanicalName', 'Botanical / Latin Name'],
+
+['chemicalOrBotanical', 'Chemical / Botanical'],
+
+['acceptableProperties', 'Acceptable Properties'],
+
+['properties', 'Properties'],
+
+['variety', 'Variety'],
+
+['shodhana', 'Shodhana'],
+
+['marana', 'Marana'],
+
+['chemicalConstituents', 'Major Chemical Constituents'],
+
+['constituents', 'Constituents'],
+
+['toxicity', 'Toxicity'],
+
+['antidote', 'Antidote'],
+
+['drugAndWaterProportion', 'Drug & Water Proportion'],
+
+['dosage', 'Dosage'],
+
+['matra', 'Matra'],
+
+['proportionOrDose', 'Proportion / Dose'],
+
+['doshaAndIndication', 'Dosha & Indication'],
+
+['indications', 'Indications'],
+
+['modification', 'Modification'],
+
+['dosageForm', 'Dosage Form of Kalpana'],
+
+['modificationOrForm', 'Modification / Form'],
+
+['examples', 'Examples'],
+
+['formulations', 'Formulations'],
+
+['shloka', 'Shloka'],
+
+['ingredients', 'Ingredients'],
+
+['method', 'Preparation Method'],
+
+['anupana', 'Anupana'],
+
+['sevanaKala', 'Sevana Kala'],
+
+['pathyapathya', 'Pathya & Apathya'],
+
+['researchUpdates', 'Research Updates'],
+
+['notes', 'Notes']
+
+];
+
+
+
+const form = document.getElementById('searchForm');
+
+const input = document.getElementById('query');
+
+const button = document.getElementById('searchButton');
+
+const status = document.getElementById('status');
+
+const results = document.getElementById('results');
+
+const suggestionsBox = document.getElementById('suggestions');
+
+
+
+let records = [];
+
+let suggestions = [];
+
+let activeSuggestion = -1;
+
+
+
+function normalize(value) {
+
+return String(value || '').normalize('NFC').toLocaleLowerCase()
+
+.replace(/[.,;:()\[\]{}\/-]+/g,' ').replace(/\s+/g,' ').trim();
+
+}
+
+
+
+const devConsonants = {
+
+'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+
+'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+
+'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+
+'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+
+};
+
+const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+
+const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+
+
+function transliterateHindi(value) {
+
+const chars = Array.from(String(value || '').normalize('NFC'));
+
+let out = '';
+
+for (let i = 0; i < chars.length; i++) {
+
+const ch = chars[i];
+
+if (Object.prototype.hasOwnProperty.call(devConsonants,ch)) {
+
+out += devConsonants[ch];
+
+if (chars[i + 1] === '्') { i++; continue; }
+
+if (Object.prototype.hasOwnProperty.call(devSigns,chars[i + 1])) { out += devSigns[chars[++i]]; continue; }
+
+if (chars[i + 1] === '़') i++;
+
+out += 'a';
+
+} else if (Object.prototype.hasOwnProperty.call(devVowels,ch)) out += devVowels[ch];
+
+else if (Object.prototype.hasOwnProperty.call(devSigns,ch)) out += devSigns[ch];
+
+else if (ch === 'ं' || ch === 'ँ') out += 'n';
+
+else if (ch === 'ः') out += 'h';
+
+else if (ch === '़' || ch === '्') { /* handled with preceding character */ }
+
+else if (ch === '।' || ch === '॥') out += ' ';
+
+else out += ch;
+
+}
+
+return out;
+
+}
+
+
+
+function expandText(rawValue) {
+
+const str = String(rawValue || '');
+
+const full = transliterateHindi(str).toLocaleLowerCase();
+
+const shortVowels = full.replace(/aa/g,'a').replace(/ii/g,'i').replace(/uu/g,'u');
+
+return normalize([
+
+str,
+
+full,
+
+shortVowels,
+
+full.replace(/v/g,'w'),
+
+shortVowels.replace(/v/g,'w'),
+
+full.replace(/ksh/g,'x'),
+
+shortVowels.replace(/ksh/g,'x')
+
+].join(' '));
+
+}
+
+
+
+function isMissingValue(value) {
+
+if (value === null || value === undefined) return true;
+
+const trimmed = String(value).trim();
+
+if (!trimmed) return true;
+
+const lower = trimmed.toLowerCase();
+
+return (
+
+lower === 'nil' ||
+
+lower === 'null' ||
+
+lower === 'none' ||
+
+lower === 'n/a' ||
+
+lower === 'na' ||
+
+lower === '-' ||
+
+lower === '—' ||
+
+lower === 'not mentioned' ||
+
+lower === 'not mentioned in classical text' ||
+
+lower === 'not explicitly listed in snippet' ||
+
+lower === 'not listed in snippet' ||
+
+lower === 'not specific'
+
+);
+
+}
+
+
+
+function formatDisplayValue(value) {
+
+if (value === null || value === undefined || String(value).trim() === '') {
+
+return { text: 'Not mentioned / Nil', missing: true };
+
+}
+
+const trimmed = String(value).trim();
+
+if (trimmed.toLowerCase() === 'nil') {
+
+return { text: 'Nil', missing: true };
+
+}
+
+return { text: trimmed, missing: isMissingValue(trimmed) };
+
+}
+
+
+
+function getFieldLabel(key) {
+
+const found = fieldLabels.find(function (entry) { return entry[0] === key; });
+
+if (found) return found[1];
+
+return String(key || '')
+
+.replace(/([A-Z])/g, ' $1')
+
+.replace(/^./, function (c) { return c.toUpperCase(); })
+
+.trim();
+
+}
+
+
+
+function getOrderedKeys(item) {
+
+const known = fieldLabels.map(function (entry) { return entry[0]; });
+
+const extra = Object.keys(item || {}).filter(function (key) {
+
+return key !== 'id' && key !== 'type' && known.indexOf(key) === -1;
+
+});
+
+return known.concat(extra);
+
+}
+
+
+
+function valueMatchesTerms(rawValue, terms) {
+
+if (rawValue === null || rawValue === undefined || String(rawValue).trim() === '') return false;
+
+const hay = expandText(rawValue);
+
+return terms.every(function (term) { return hay.includes(term); });
+
+}
+
+
+
+function scoreRecord(item, terms) {
+
+if (!item || typeof item !== 'object' || !terms.length) return null;
+
+
+
+const keys = Object.keys(item).filter(function (key) { return key !== 'type' && key !== 'id'; });
+
+const matchedKeys = keys.filter(function (key) {
+
+return valueMatchesTerms(item[key], terms);
+
+});
+
+
+
+const combined = keys
+
+.map(function (key) { return item[key]; })
+
+.filter(function (val) { return val !== null && val !== undefined && String(val).trim() !== ''; })
+
+.map(expandText)
+
+.join(' ');
+
+
+
+const allMatchCombined = terms.every(function (term) { return combined.includes(term); });
+
+if (!allMatchCombined) return null;
+
+
+
+let rank = 3;
+
+if (matchedKeys.indexOf('name') !== -1) {
+
+rank = 1;
+
+} else if (
+
+matchedKeys.indexOf('specificVarga') !== -1 ||
+
+matchedKeys.indexOf('varga') !== -1 ||
+
+matchedKeys.indexOf('chemicalFormula') !== -1 ||
+
+matchedKeys.indexOf('botanicalName') !== -1 ||
+
+matchedKeys.indexOf('formulations') !== -1
+
+) {
+
+rank = 2;
+
+}
+
+
+
+const matchedLabels = matchedKeys.map(getFieldLabel);
+
+
+
+const previewKey = matchedKeys.find(function (key) { return key !== 'name'; })
+
+|| getOrderedKeys(item).find(function (key) {
+
+return item[key] !== null && item[key] !== undefined && String(item[key]).trim() !== '';
+
+})
+
+|| '';
+
+
+
+let preview = '';
+
+if (previewKey) {
+
+const formattedPreview = formatDisplayValue(item[previewKey]);
+
+const cleanPreview = formattedPreview.text.replace(/\s+/g, ' ').trim();
+
+preview = getFieldLabel(previewKey) + ': ' + (cleanPreview.length > 90 ? cleanPreview.slice(0, 90) + '…' : cleanPreview);
+
+}
+
+
+
+return {
+
+item: item,
+
+rank: rank,
+
+matchedLabels: matchedLabels.length ? matchedLabels : ['Details'],
+
+preview: preview
+
+};
+
+}
+
+
+
+function addText(parent, tagName, value, className, isMissing) {
+
+const node = document.createElement(tagName);
+
+if (className) node.className = className;
+
+if (isMissing) node.classList.add('is-missing');
+
+node.textContent = value;
+
+parent.appendChild(node);
+
+return node;
+
+}
+
+
+
+function closeSuggestions() {
+
+suggestionsBox.classList.remove('open');
+
+suggestionsBox.replaceChildren();
+
+input.setAttribute('aria-expanded','false');
+
+input.removeAttribute('aria-activedescendant');
+
+activeSuggestion = -1;
+
+}
+
+
+
+function showSuggestions() {
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+suggestionsBox.replaceChildren();
+
+suggestions = [];
+
+activeSuggestion = -1;
+
+if (!terms.length || !records.length) { closeSuggestions(); return; }
+
+
+
+const ranked = records
+
+.map(function (item) { return scoreRecord(item, terms); })
+
+.filter(Boolean)
+
+.sort(function (a, b) {
+
+if (a.rank !== b.rank) return a.rank - b.rank;
+
+return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+
+})
+
+.slice(0, 10);
+
+
+
+suggestions = ranked.map(function (entry) { return entry.item; });
+
+
+
+if (!ranked.length) {
+
+const empty = document.createElement('div');
+
+empty.className = 'suggestion-empty';
+
+empty.textContent = 'No matching Rasa record found';
+
+suggestionsBox.appendChild(empty);
+
+} else {
+
+ranked.forEach(function (entry, index) {
+
+const item = entry.item;
+
+const option = document.createElement('button');
+
+option.type = 'button';
+
+option.className = 'suggestion';
+
+option.id = 'rasa-suggestion-' + index;
+
+option.setAttribute('role','option');
+
+option.setAttribute('aria-selected','false');
+
+
+
+const nameEl = document.createElement('span');
+
+nameEl.className = 'suggestion-name';
+
+nameEl.textContent = item.name || item.specificVarga || item.varga || 'Rasa Record';
+
+option.appendChild(nameEl);
+
+
+
+if (entry.preview) {
+
+const subEl = document.createElement('span');
+
+subEl.className = 'suggestion-sub';
+
+subEl.textContent = entry.preview;
+
+option.appendChild(subEl);
+
+}
+
+
+
+entry.matchedLabels.slice(0, 4).forEach(function (label) {
+
+const tagEl = document.createElement('span');
+
+tagEl.className = 'suggestion-tag';
+
+tagEl.textContent = label;
+
+option.appendChild(tagEl);
+
+});
+
+
+
+option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+
+option.addEventListener('click', function () { selectSuggestion(index); });
+
+suggestionsBox.appendChild(option);
+
+});
+
+}
+
+suggestionsBox.classList.add('open');
+
+input.setAttribute('aria-expanded','true');
+
+}
+
+
+
+function setActiveSuggestion(index) {
+
+if (!suggestions.length) return;
+
+activeSuggestion = (index + suggestions.length) % suggestions.length;
+
+Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+
+const active = i === activeSuggestion;
+
+option.classList.toggle('active', active);
+
+option.setAttribute('aria-selected', active ? 'true' : 'false');
+
+});
+
+input.setAttribute('aria-activedescendant','rasa-suggestion-' + activeSuggestion);
+
+}
+
+
+
+function selectSuggestion(index) {
+
+const item = suggestions[index];
+
+if (!item) return;
+
+input.value = item.name || item.formulations || item.specificVarga || item.varga || '';
+
+input.blur();
+
+closeSuggestions();
+
+displayResults([item]);
+
+}
+
+
+
+function displayResults(matches) {
+
+results.replaceChildren();
+
+if (!matches.length) {
+
+status.textContent = 'No matching Rasa record found.';
+
+const empty = document.createElement('div');
+
+empty.className = 'empty';
+
+empty.textContent = 'No record matched that search. Try another term.';
+
+results.appendChild(empty);
+
+return;
+
+}
+
+status.textContent = matches.length === 1 ? '1 record found.' : matches.length + ' records found.';
+
+
+
+matches.forEach(function (item) {
+
+const card = document.createElement('article');
+
+card.className = 'item-card';
+
+
+
+const heading = document.createElement('div');
+
+heading.className = 'item-head';
+
+
+
+const titleWrap = document.createElement('div');
+
+addText(titleWrap, 'h2', item.name || 'Rasa Record');
+
+const subMeta = [
+
+item.specificVarga || item.varga,
+
+item.chemicalFormula || item.botanicalName || item.chemicalOrBotanical
+
+].filter(function (part) { return part && !isMissingValue(part); }).join(' · ');
+
+if (subMeta) {
+
+addText(titleWrap, 'p', subMeta, 'subhead');
+
+}
+
+heading.appendChild(titleWrap);
+
+card.appendChild(heading);
+
+
+
+const details = document.createElement('dl');
+
+details.className = 'details';
+
+
+
+getOrderedKeys(item).forEach(function (key) {
+
+if (!Object.prototype.hasOwnProperty.call(item, key)) return;
+
+const formatted = formatDisplayValue(item[key]);
+
+const row = document.createElement('div');
+
+row.className = 'detail';
+
+addText(row, 'dt', getFieldLabel(key));
+
+addText(row, 'dd', formatted.text, null, formatted.missing);
+
+details.appendChild(row);
+
+});
+
+
+
+card.appendChild(details);
+
+results.appendChild(card);
+
+});
+
+}
+
+
+
+form.addEventListener('submit', function (event) {
+
+event.preventDefault();
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+if (!terms.length) return;
+
+input.blur();
+
+closeSuggestions();
+
+button.disabled = true;
+
+status.textContent = 'Searching…';
+
+const ranked = records
+
+.map(function (item) { return scoreRecord(item, terms); })
+
+.filter(Boolean)
+
+.sort(function (a, b) {
+
+if (a.rank !== b.rank) return a.rank - b.rank;
+
+return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+
+})
+
+.map(function (entry) { return entry.item; });
+
+displayResults(ranked);
+
+button.disabled = false;
+
+});
+
+
+
+input.addEventListener('input', function () {
+
+results.replaceChildren();
+
+if (!input.value.trim()) {
+
+closeSuggestions();
+
+status.textContent = records.length ? 'Start typing to see matching Rasa records.' : 'Loading Rasa records…';
+
+return;
+
+}
+
+showSuggestions();
+
+status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search.';
+
+});
+
+
+
+input.addEventListener('keydown', function (event) {
+
+if (event.key === 'ArrowDown' && suggestions.length) {
+
+event.preventDefault();
+
+setActiveSuggestion(activeSuggestion + 1);
+
+} else if (event.key === 'ArrowUp' && suggestions.length) {
+
+event.preventDefault();
+
+setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1);
+
+} else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) {
+
+event.preventDefault();
+
+selectSuggestion(activeSuggestion);
+
+} else if (event.key === 'Escape') {
+
+closeSuggestions();
+
+}
+
+});
+
+
+
+document.addEventListener('click', function (event) {
+
+if (!form.contains(event.target)) closeSuggestions();
+
+});
+
+
+
+google.script.run.withSuccessHandler(function (data) {
+
+records = Array.isArray(data) ? data : [];
+
+status.textContent = records.length ? 'Start typing to see matching Rasa records.' : 'No Rasa records available.';
+
+}).withFailureHandler(function () {
+
+status.textContent = 'Could not load Rasa records. Check getRasaFormulations() in Code.gs.';
+
+}).getRasaFormulations();
+
+</script>
+
+</body>
+
+</html> Modify the script according to the theme you know about us, right? I remember to add the name of our club, Pragya, and remember that this should fit on all the pages, mobile, laptop, and everything in the pages. And use that gold and white theme for this purpose, okay? Give me the HTML.
+
+Here is the updated HTML tailored for GitHub (no google.script.run dependency, so it works as a static page), featuring Pragya in the branding, a crisp gold and white theme with high daytime legibility, and responsive layout rules that adapt smoothly across mobile phones, tablets, and laptops.
+
+To hook up your script on GitHub, paste your getRasaFormulations() function (or define window.RASA_FORMULATIONS = [...]) right inside the <script> block marked /* PASTE YOUR SCRIPT BELOW */ (or load a separate .js file right above it).
+
+HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>PRAJÑA · GAVC TVM ACADEMIC CLUB | Rasa Formulation Search</title>
+  <title>Pragya · GAVC TVM Hub | Rasa Formulation Search</title>
   <style>
     :root {
       --bg-page: #fcfaf5;
@@ -472,6 +4460,3480 @@
       }
       .search-button {
         width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Pragya · GAVC TVM Hub</span>
+        </div>
+        <div class="brand-sub">Academic Reference</div>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <span class="eyebrow">Pragya · Rasa Shastra Reference</span>
+        <h1 id="pageTitle">Rasa Formulation Search</h1>
+        <p class="lead">Search Bhasmas, Yogas, Kalpanas, Shodhana, Marana, indications, and classical references.</p>
+      </section>
+
+      <section class="search-card" aria-label="Search Rasa formulations">
+        <form id="searchForm" autocomplete="off">
+          <div class="search-row">
+            <input id="query" class="search-input" type="search" enterkeyhint="search" role="combobox" aria-label="Search Rasa records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Search name, varga, shodhana, marana, indication, formulation…" required>
+            <button id="searchButton" class="search-button" type="submit">Search</button>
+          </div>
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Formulation suggestions"></div>
+        </form>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">Loading Rasa records…</p>
+      <section id="results" class="results" aria-label="Search results"></section>
+
+      <footer class="footer">
+        <span>Pragya Academic Group · GAVC Thiruvananthapuram</span>
+        <span>Rasa Shastra Study Archive</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       PASTE YOUR SCRIPT BELOW (e.g., `function getRasaFormulations() { return [...]; }`
+       or `window.RASA_FORMULATIONS = [...];`).
+       ========================================================================= */
+
+    const fieldLabels = [
+      ['name', 'Name'],
+      ['specificVarga', 'Specific Varga'],
+      ['varga', 'Varga'],
+      ['chemicalFormula', 'Chemical Formula'],
+      ['botanicalName', 'Botanical / Latin Name'],
+      ['chemicalOrBotanical', 'Chemical / Botanical'],
+      ['acceptableProperties', 'Acceptable Properties'],
+      ['properties', 'Properties'],
+      ['variety', 'Variety'],
+      ['shodhana', 'Shodhana'],
+      ['marana', 'Marana'],
+      ['chemicalConstituents', 'Major Chemical Constituents'],
+      ['constituents', 'Constituents'],
+      ['toxicity', 'Toxicity'],
+      ['antidote', 'Antidote'],
+      ['drugAndWaterProportion', 'Drug & Water Proportion'],
+      ['dosage', 'Dosage'],
+      ['matra', 'Matra'],
+      ['proportionOrDose', 'Proportion / Dose'],
+      ['doshaAndIndication', 'Dosha & Indication'],
+      ['indications', 'Indications'],
+      ['modification', 'Modification'],
+      ['dosageForm', 'Dosage Form of Kalpana'],
+      ['modificationOrForm', 'Modification / Form'],
+      ['examples', 'Examples'],
+      ['formulations', 'Formulations'],
+      ['shloka', 'Shloka'],
+      ['ingredients', 'Ingredients'],
+      ['method', 'Preparation Method'],
+      ['anupana', 'Anupana'],
+      ['sevanaKala', 'Sevana Kala'],
+      ['pathyapathya', 'Pathya & Apathya'],
+      ['researchUpdates', 'Research Updates'],
+      ['notes', 'Notes']
+    ];
+
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('query');
+    const button = document.getElementById('searchButton');
+    const status = document.getElementById('status');
+    const results = document.getElementById('results');
+    const suggestionsBox = document.getElementById('suggestions');
+
+    let records = [];
+    let suggestions = [];
+    let activeSuggestion = -1;
+
+    function normalize(value) {
+      return String(value || '').normalize('NFC').toLocaleLowerCase()
+        .replace(/[.,;:()\[\]{}\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    const devConsonants = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+      'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+      'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+    };
+    const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+    const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+    function transliterateHindi(value) {
+      const chars = Array.from(String(value || '').normalize('NFC'));
+      let out = '';
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (Object.prototype.hasOwnProperty.call(devConsonants, ch)) {
+          out += devConsonants[ch];
+          if (chars[i + 1] === '्') { i++; continue; }
+          if (Object.prototype.hasOwnProperty.call(devSigns, chars[i + 1])) { out += devSigns[chars[++i]]; continue; }
+          if (chars[i + 1] === '़') i++;
+          out += 'a';
+        } else if (Object.prototype.hasOwnProperty.call(devVowels, ch)) out += devVowels[ch];
+        else if (Object.prototype.hasOwnProperty.call(devSigns, ch)) out += devSigns[ch];
+        else if (ch === 'ं' || ch === 'ँ') out += 'n';
+        else if (ch === 'ः') out += 'h';
+        else if (ch === '़' || ch === '्') { /* handled with preceding character */ }
+        else if (ch === '।' || ch === '॥') out += ' ';
+        else out += ch;
+      }
+      return out;
+    }
+
+    function expandText(rawValue) {
+      const str = String(rawValue || '');
+      const full = transliterateHindi(str).toLocaleLowerCase();
+      const shortVowels = full.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
+      return normalize([
+        str,
+        full,
+        shortVowels,
+        full.replace(/v/g, 'w'),
+        shortVowels.replace(/v/g, 'w'),
+        full.replace(/ksh/g, 'x'),
+        shortVowels.replace(/ksh/g, 'x')
+      ].join(' '));
+    }
+
+    function isMissingValue(value) {
+      if (value === null || value === undefined) return true;
+      const trimmed = String(value).trim();
+      if (!trimmed) return true;
+      const lower = trimmed.toLowerCase();
+      return (
+        lower === 'nil' ||
+        lower === 'null' ||
+        lower === 'none' ||
+        lower === 'n/a' ||
+        lower === 'na' ||
+        lower === '-' ||
+        lower === '—' ||
+        lower === 'not mentioned' ||
+        lower === 'not mentioned in classical text' ||
+        lower === 'not explicitly listed in snippet' ||
+        lower === 'not listed in snippet' ||
+        lower === 'not specific'
+      );
+    }
+
+    function formatDisplayValue(value) {
+      if (value === null || value === undefined || String(value).trim() === '') {
+        return { text: 'Not mentioned / Nil', missing: true };
+      }
+      const trimmed = String(value).trim();
+      if (trimmed.toLowerCase() === 'nil') {
+        return { text: 'Nil', missing: true };
+      }
+      return { text: trimmed, missing: isMissingValue(trimmed) };
+    }
+
+    function getFieldLabel(key) {
+      const found = fieldLabels.find(function (entry) { return entry[0] === key; });
+      if (found) return found[1];
+      return String(key || '')
+        .replace(/([A-Z])/g, ' $1')
+        .replace(/^./, function (c) { return c.toUpperCase(); })
+        .trim();
+    }
+
+    function getOrderedKeys(item) {
+      const known = fieldLabels.map(function (entry) { return entry[0]; });
+      const extra = Object.keys(item || {}).filter(function (key) {
+        return key !== 'id' && key !== 'type' && known.indexOf(key) === -1;
+      });
+      return known.concat(extra);
+    }
+
+    function valueMatchesTerms(rawValue, terms) {
+      if (rawValue === null || rawValue === undefined || String(rawValue).trim() === '') return false;
+      const hay = expandText(rawValue);
+      return terms.every(function (term) { return hay.includes(term); });
+    }
+
+    function scoreRecord(item, terms) {
+      if (!item || typeof item !== 'object' || !terms.length) return null;
+
+      const keys = Object.keys(item).filter(function (key) { return key !== 'type' && key !== 'id'; });
+      const matchedKeys = keys.filter(function (key) {
+        return valueMatchesTerms(item[key], terms);
+      });
+
+      const combined = keys
+        .map(function (key) { return item[key]; })
+        .filter(function (val) { return val !== null && val !== undefined && String(val).trim() !== ''; })
+        .map(expandText)
+        .join(' ');
+
+      const allMatchCombined = terms.every(function (term) { return combined.includes(term); });
+      if (!allMatchCombined) return null;
+
+      let rank = 3;
+      if (matchedKeys.indexOf('name') !== -1) {
+        rank = 1;
+      } else if (
+        matchedKeys.indexOf('specificVarga') !== -1 ||
+        matchedKeys.indexOf('varga') !== -1 ||
+        matchedKeys.indexOf('chemicalFormula') !== -1 ||
+        matchedKeys.indexOf('botanicalName') !== -1 ||
+        matchedKeys.indexOf('formulations') !== -1
+      ) {
+        rank = 2;
+      }
+
+      const matchedLabels = matchedKeys.map(getFieldLabel);
+
+      const previewKey = matchedKeys.find(function (key) { return key !== 'name'; })
+        || getOrderedKeys(item).find(function (key) {
+          return item[key] !== null && item[key] !== undefined && String(item[key]).trim() !== '';
+        })
+        || '';
+
+      let preview = '';
+      if (previewKey) {
+        const formattedPreview = formatDisplayValue(item[previewKey]);
+        const cleanPreview = formattedPreview.text.replace(/\s+/g, ' ').trim();
+        preview = getFieldLabel(previewKey) + ': ' + (cleanPreview.length > 90 ? cleanPreview.slice(0, 90) + '…' : cleanPreview);
+      }
+
+      return {
+        item: item,
+        rank: rank,
+        matchedLabels: matchedLabels.length ? matchedLabels : ['Details'],
+        preview: preview
+      };
+    }
+
+    function addText(parent, tagName, value, className, isMissing) {
+      const node = document.createElement(tagName);
+      if (className) node.className = className;
+      if (isMissing) node.classList.add('is-missing');
+      node.textContent = value;
+      parent.appendChild(node);
+      return node;
+    }
+
+    function closeSuggestions() {
+      suggestionsBox.classList.remove('open');
+      suggestionsBox.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeSuggestion = -1;
+    }
+
+    function showSuggestions() {
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      suggestionsBox.replaceChildren();
+      suggestions = [];
+      activeSuggestion = -1;
+      if (!terms.length || !records.length) { closeSuggestions(); return; }
+
+      const ranked = records
+        .map(function (item) { return scoreRecord(item, terms); })
+        .filter(Boolean)
+        .sort(function (a, b) {
+          if (a.rank !== b.rank) return a.rank - b.rank;
+          return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+        })
+        .slice(0, 10);
+
+      suggestions = ranked.map(function (entry) { return entry.item; });
+
+      if (!ranked.length) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'No matching Rasa record found';
+        suggestionsBox.appendChild(empty);
+      } else {
+        ranked.forEach(function (entry, index) {
+          const item = entry.item;
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'suggestion';
+          option.id = 'rasa-suggestion-' + index;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'suggestion-name';
+          nameEl.textContent = item.name || item.specificVarga || item.varga || 'Rasa Record';
+          option.appendChild(nameEl);
+
+          if (entry.preview) {
+            const subEl = document.createElement('span');
+            subEl.className = 'suggestion-sub';
+            subEl.textContent = entry.preview;
+            option.appendChild(subEl);
+          }
+
+          entry.matchedLabels.slice(0, 4).forEach(function (label) {
+            const tagEl = document.createElement('span');
+            tagEl.className = 'suggestion-tag';
+            tagEl.textContent = label;
+            option.appendChild(tagEl);
+          });
+
+          option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+          option.addEventListener('click', function () { selectSuggestion(index); });
+          suggestionsBox.appendChild(option);
+        });
+      }
+      suggestionsBox.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function setActiveSuggestion(index) {
+      if (!suggestions.length) return;
+      activeSuggestion = (index + suggestions.length) % suggestions.length;
+      Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+        const active = i === activeSuggestion;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      input.setAttribute('aria-activedescendant', 'rasa-suggestion-' + activeSuggestion);
+    }
+
+    function selectSuggestion(index) {
+      const item = suggestions[index];
+      if (!item) return;
+      input.value = item.name || item.formulations || item.specificVarga || item.varga || '';
+      input.blur();
+      closeSuggestions();
+      displayResults([item]);
+    }
+
+    function displayResults(matches) {
+      results.replaceChildren();
+      if (!matches.length) {
+        status.textContent = 'No matching Rasa record found.';
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No record matched that search. Try another term.';
+        results.appendChild(empty);
+        return;
+      }
+      status.textContent = matches.length === 1 ? '1 record found.' : matches.length + ' records found.';
+
+      matches.forEach(function (item) {
+        const card = document.createElement('article');
+        card.className = 'item-card';
+
+        const heading = document.createElement('div');
+        heading.className = 'item-head';
+
+        const titleWrap = document.createElement('div');
+        addText(titleWrap, 'h2', item.name || 'Rasa Record');
+        const subMeta = [
+          item.specificVarga || item.varga,
+          item.chemicalFormula || item.botanicalName || item.chemicalOrBotanical
+        ].filter(function (part) { return part && !isMissingValue(part); }).join(' · ');
+        if (subMeta) {
+          addText(titleWrap, 'p', subMeta, 'subhead');
+        }
+        heading.appendChild(titleWrap);
+        card.appendChild(heading);
+
+        const details = document.createElement('dl');
+        details.className = 'details';
+
+        getOrderedKeys(item).forEach(function (key) {
+          if (!Object.prototype.hasOwnProperty.call(item, key)) return;
+          const formatted = formatDisplayValue(item[key]);
+          const row = document.createElement('div');
+          row.className = 'detail';
+          addText(row, 'dt', getFieldLabel(key));
+          addText(row, 'dd', formatted.text, null, formatted.missing);
+          details.appendChild(row);
+        });
+
+        card.appendChild(details);
+        results.appendChild(card);
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      if (!terms.length) return;
+      input.blur();
+      closeSuggestions();
+      button.disabled = true;
+      status.textContent = 'Searching…';
+      const ranked = records
+        .map(function (item) { return scoreRecord(item, terms); })
+        .filter(Boolean)
+        .sort(function (a, b) {
+          if (a.rank !== b.rank) return a.rank - b.rank;
+          return String(a.item.name || '').localeCompare(String(b.item.name || ''));
+        })
+        .map(function (entry) { return entry.item; });
+      displayResults(ranked);
+      button.disabled = false;
+    });
+
+    input.addEventListener('input', function () {
+      results.replaceChildren();
+      if (!input.value.trim()) {
+        closeSuggestions();
+        status.textContent = records.length ? 'Start typing to see matching Rasa records.' : 'No Rasa records available.';
+        return;
+      }
+      showSuggestions();
+      status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search.';
+    });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown' && suggestions.length) {
+        event.preventDefault();
+        setActiveSuggestion(activeSuggestion + 1);
+      } else if (event.key === 'ArrowUp' && suggestions.length) {
+        event.preventDefault();
+        setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1);
+      } else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) {
+        event.preventDefault();
+        selectSuggestion(activeSuggestion);
+      } else if (event.key === 'Escape') {
+        closeSuggestions();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!form.contains(event.target)) closeSuggestions();
+    });
+
+    function loadRasaRecords() {
+      try {
+        if (typeof getRasaFormulations === 'function') {
+          return getRasaFormulations();
+        }
+        if (Array.isArray(window.RASA_FORMULATIONS)) {
+          return window.RASA_FORMULATIONS;
+        }
+        if (Array.isArray(window.rasaFormulations)) {
+          return window.rasaFormulations;
+        }
+      } catch (err) {
+        console.error('Error loading Rasa records:', err);
+      }
+      return [];
+    }
+
+    records = Array.isArray(loadRasaRecords()) ? loadRasaRecords() : [];
+    status.textContent = records.length
+      ? 'Start typing to see matching Rasa records.'
+      : 'No Rasa records loaded yet — paste your script data to populate records.';
+  </script>
+</body>
+</html>
+How to wire your script on GitHub
+If you paste getRasaFormulations() directly inside the <script> tag above (replacing the placeholder comment), loadRasaRecords() will automatically detect and call it.
+
+If you prefer a separate file (like data.js in the same GitHub folder), include <script src="data.js"></script> just above the main <script> tag, as long as data.js defines getRasaFormulations() or window.RASA_FORMULATIONS.
+
+function doGet(e) {
+
+return HtmlService.createHtmlOutputFromFile("R&B,")
+
+.setTitle("KITCHEN")
+
+.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+
+}
+
+
+
+function getRasaFormulations() {
+
+return [
+
+{
+
+type: "bhasma",
+
+name: "Abhraka Bhasma",
+
+dosage: "125 mg–375 mg (AFI Part I 18:1)",
+
+an So this is the start of my script. Tell me from where to copy.
+
+Start copying from function getRasaFormulations() {—not from function doGet(e).
+
+What to copy and where to paste
+Do NOT copy doGet(e): That uses Google Apps Script's HtmlService, which isn't needed or supported on GitHub Pages.
+
+Copy starting at function getRasaFormulations() {: Grab everything from that line down to the closing ]; and } at the very end of your script.
+
+Paste inside the HTML's <script> block: Put it right where the comment /* PASTE YOUR SCRIPT BELOW ... */ is in the gold-and-white HTML I gave you. Because the HTML checks if (typeof getRasaFormulations === 'function'), it will pick up your records automatically.
+
+(Note: In the snippet you just pasted, the third line cut off mid-word at an—so make sure when you copy from your actual script file you capture the complete lines all the way to the end.)
+
+Today 00:12
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<base target="_top">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAVC TVM Hub | Dravyaguna Plant Search</title>
+
+<style>
+
+:root {
+
+--ink:#392f27;
+
+--muted:#88796b;
+
+--paper:#fbf7f0;
+
+--line:#e8ddce;
+
+--accent:#98734f;
+
+--accent-dark:#795a3d;
+
+--lav:#f1e7d8;
+
+--coral:#b86e57;
+
+--mint:#68816d;
+
+--gold:#ad8746;
+
+--shadow:0 14px 38px #604b3210;
+
+color-scheme:light;
+
+}
+
+{ box-sizing:border-box; }
+html,body { margin:0; min-height:100%; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Devanagari",sans-serif; color:var(--ink); background:#f3ede3; }
+
+body { min-height:100vh; }
+
+.app {
+
+min-height:100vh;
+
+padding:clamp(16px,3vw,34px);
+
+background:radial-gradient(ellipse at 12% 0%,#efe4d2 0,transparent 34%),radial-gradient(ellipse at 100% 100%,#f3e5d6 0,transparent 28%),#f5f0e7;
+
+}
+
+.shell { width:100%; max-width:920px; margin:0 auto; }
+
+.masthead { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+
+.brand { display:flex; align-items:center; color:var(--accent-dark); font-size:11px; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+
+.eyebrow { color:#8b704f; text-transform:uppercase; font-size:10px; letter-spacing:.2em; font-weight:700; }
+
+h1 { margin:6px 0 8px; font:500 clamp(30px,5vw,46px)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
+
+.subtitle { max-width:620px; margin:0 0 23px; color:var(--muted); font-size:14px; }
+
+.search-card,.plant-card {
+
+border:1px solid #ffffffd9;
+
+background:#fffdf8e8;
+
+backdrop-filter:blur(12px);
+
+border-radius:22px;
+
+box-shadow:var(--shadow);
+
+}
+
+.search-card { position:relative; z-index:3; padding:16px; }
+
+.search-row { display:flex; gap:9px; }
+
+.search-input {
+
+flex:1;
+
+min-width:0;
+
+height:50px;
+
+padding:0 16px;
+
+border:1px solid var(--line);
+
+border-radius:999px;
+
+color:var(--ink);
+
+background:#fffaf2;
+
+font:inherit;
+
+font-size:14px;
+
+}
+
+.search-input::placeholder { color:#a49a8e; }
+
+.search-input:focus { outline:3px solid #e6d5bb; border-color:#cbb394; }
+
+.search-button {
+
+flex:none;
+
+min-width:108px;
+
+height:50px;
+
+padding:0 18px;
+
+border:0;
+
+border-radius:999px;
+
+color:#fff;
+
+background:var(--accent);
+
+font:700 12px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+cursor:pointer;
+
+box-shadow:0 8px 22px #785b3824;
+
+}
+
+.search-button:hover { background:var(--accent-dark); }
+
+.search-button:disabled { opacity:.6; cursor:wait; }
+
+.suggestions {
+
+position:absolute;
+
+top:calc(100% - 5px);
+
+left:16px;
+
+right:16px;
+
+z-index:5;
+
+display:none;
+
+max-height:min(330px,55vh);
+
+overflow:auto;
+
+padding:6px;
+
+border:1px solid var(--line);
+
+border-radius:16px;
+
+background:#fffdf8;
+
+box-shadow:0 14px 30px #604b321c;
+
+}
+
+.suggestions.open { display:block; }
+
+.suggestion {
+
+display:block;
+
+width:100%;
+
+padding:10px 12px;
+
+border:0;
+
+border-radius:11px;
+
+color:var(--ink);
+
+background:transparent;
+
+text-align:left;
+
+cursor:pointer;
+
+}
+
+.suggestion:hover,.suggestion.active { background:var(--lav); }
+
+.suggestion-name { display:block; font-size:14px; font-weight:700; }
+
+.suggestion-sub { display:block; margin-top:2px; color:var(--muted); font-size:11px; }
+
+.suggestion-empty { padding:11px 12px; color:var(--muted); font-size:12px; }
+
+.status { min-height:22px; margin:16px 4px 10px; color:#8b8590; font-size:12px; }
+
+.results { display:grid; gap:12px; }
+
+.plant-card { padding:19px; }
+
+.plant-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:13px; border-bottom:1px solid var(--line); }
+
+h2 { margin:0; font:500 23px/1.2 Georgia,"Times New Roman",serif; letter-spacing:-.02em; }
+
+.latin { margin:4px 0 0; color:var(--muted); font-size:12px; font-style:italic; }
+
+.plant-id { flex:none; padding:6px 9px; border-radius:999px; color:var(--accent-dark); background:var(--lav); font-size:10px; font-weight:700; }
+
+.details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 20px; margin:15px 0 0; }
+
+.detail { min-width:0; }
+
+dt { color:#8b704f; font-size:10px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; }
+
+dd { margin:3px 0 0; color:#68636d; font-size:13px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.empty { padding:18px; border:1px dashed #dfd1bf; border-radius:16px; color:var(--muted); background:#fffdf8c9; text-align:center; font-size:13px; }
+
+@media (min-width:601px) and (max-width:900px) {
+
+.app { padding:24px 18px; }
+
+.plant-card { padding:17px; }
+
+.details { gap:12px 16px; }
+
+}
+
+@media(max-width:600px) {
+
+.app { padding:18px 12px 26px; }
+
+.masthead { margin-bottom:22px; }
+
+.search-card { padding:11px; border-radius:18px; }
+
+.search-row { gap:7px; }
+
+.search-input { height:46px; padding:0 13px; font-size:13px; }
+
+.search-button { min-width:84px; height:46px; padding:0 13px; }
+
+.suggestions { left:11px; right:11px; }
+
+.details { grid-template-columns:1fr; gap:10px; }
+
+.plant-card { padding:15px; border-radius:18px; }
+
+}
+
+@media(max-width:370px) {
+
+.search-row { flex-direction:column; }
+
+.search-button { width:100%; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<main class="shell">
+
+<header class="masthead">
+
+<div class="brand">GAVC TVM ACADEMIC CLUB</div>
+
+</header>
+
+
+
+<section aria-labelledby="pageTitle">
+
+<div class="eyebrow">Academic plant reference</div>
+
+<h1 id="pageTitle">Dravyaguna Plant Search</h1>
+
+
+</section>
+
+
+
+<section class="search-card" aria-label="Search plants">
+
+<form id="searchForm" autocomplete="off">
+
+<div class="search-row">
+
+<input id="query" class="search-input" type="search" role="combobox" aria-label="Search plant records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Start typing a plant name or detail…" required>
+
+<button id="searchButton" class="search-button" type="submit">Search</button>
+
+</div>
+
+<div id="suggestions" class="suggestions" role="listbox" aria-label="Plant suggestions"></div>
+
+</form>
+
+</section>
+
+
+
+<p id="status" class="status" role="status" aria-live="polite">Loading plant records…</p>
+
+<section id="results" class="results" aria-label="Search results"></section>
+
+</main>
+
+</div>
+
+
+
+<script>
+
+const fieldLabels = [
+
+['karma','Karma'], ['family','Family'], ['synonyms','Synonyms'], ['english','English name'],
+
+['morphology','Morphology'], ['constituents','Chemical constituents'], ['guna','Guna'],
+
+['rasa','Rasa'], ['vipaka','Vipaka'], ['virya','Virya'], ['indications','Amayika prayoga'],
+
+['formulations','Vishishta yoga'], ['dose','Dose'], ['partUsed','Prayoganga']
+
+];
+
+const form = document.getElementById('searchForm');
+
+const input = document.getElementById('query');
+
+const button = document.getElementById('searchButton');
+
+const status = document.getElementById('status');
+
+const results = document.getElementById('results');
+
+const suggestionsBox = document.getElementById('suggestions');
+
+let plants = [];
+
+let suggestions = [];
+
+let activeSuggestion = -1;
+
+
+
+function normalize(value) {
+
+return String(value || '').normalize('NFC').toLocaleLowerCase()
+
+.replace(/[.,;:()\[\]{}\/-]+/g,' ').replace(/\s+/g,' ').trim();
+
+}
+
+
+
+const devConsonants = {
+
+'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+
+'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+
+'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+
+'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+
+};
+
+const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+
+const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+
+
+function transliterateHindi(value) {
+
+const chars = Array.from(String(value || '').normalize('NFC'));
+
+let result = '';
+
+for (let i = 0; i < chars.length; i++) {
+
+const ch = chars[i];
+
+if (Object.prototype.hasOwnProperty.call(devConsonants,ch)) {
+
+result += devConsonants[ch];
+
+if (chars[i + 1] === '्') { i++; continue; }
+
+if (Object.prototype.hasOwnProperty.call(devSigns,chars[i + 1])) { result += devSigns[chars[++i]]; continue; }
+
+if (chars[i + 1] === '़') i++;
+
+result += 'a';
+
+} else if (Object.prototype.hasOwnProperty.call(devVowels,ch)) result += devVowels[ch];
+
+else if (Object.prototype.hasOwnProperty.call(devSigns,ch)) result += devSigns[ch];
+
+else if (ch === 'ं' || ch === 'ँ') result += 'n';
+
+else if (ch === 'ः') result += 'h';
+
+else if (ch === '़' || ch === '्') { /* handled with the preceding letter */ }
+
+else if (ch === '।' || ch === '॥') result += ' ';
+
+else result += ch;
+
+}
+
+return result;
+
+}
+
+
+
+function searchText(plant) {
+
+const values = Object.keys(plant || {}).map(function (key) { return plant[key]; })
+
+.filter(function (value) { return value !== null && value !== undefined; })
+
+.map(String);
+
+const romanized = values.map(function (value) {
+
+const full = transliterateHindi(value).toLocaleLowerCase();
+
+const shortVowels = full.replace(/aa/g,'a').replace(/ii/g,'i').replace(/uu/g,'u');
+
+return [full,shortVowels,full.replace(/v/g,'w'),shortVowels.replace(/v/g,'w'),full.replace(/ksh/g,'x'),shortVowels.replace(/ksh/g,'x')].join(' ');
+
+});
+
+return values.concat(romanized).join(' ');
+
+}
+
+
+
+function matchesQuery(plant, terms) {
+
+const text = normalize(searchText(plant));
+
+return terms.every(function (term) { return text.includes(term); });
+
+}
+
+
+
+function addText(parent, tagName, value, className) {
+
+const node = document.createElement(tagName);
+
+if (className) node.className = className;
+
+node.textContent = value || '—';
+
+parent.appendChild(node);
+
+return node;
+
+}
+
+
+
+function closeSuggestions() {
+
+suggestionsBox.classList.remove('open');
+
+suggestionsBox.replaceChildren();
+
+input.setAttribute('aria-expanded','false');
+
+input.removeAttribute('aria-activedescendant');
+
+activeSuggestion = -1;
+
+}
+
+
+
+function showSuggestions() {
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+suggestionsBox.replaceChildren();
+
+suggestions = [];
+
+activeSuggestion = -1;
+
+if (!terms.length || !plants.length) { closeSuggestions(); return; }
+
+
+
+suggestions = plants.filter(function (plant) { return matchesQuery(plant, terms); }).slice(0,8);
+
+if (!suggestions.length) {
+
+const empty = document.createElement('div');
+
+empty.className = 'suggestion-empty';
+
+empty.textContent = 'No suggestions found';
+
+suggestionsBox.appendChild(empty);
+
+} else {
+
+suggestions.forEach(function (plant, index) {
+
+const option = document.createElement('button');
+
+option.type = 'button';
+
+option.className = 'suggestion';
+
+option.id = 'plant-suggestion-' + index;
+
+option.setAttribute('role','option');
+
+option.setAttribute('aria-selected','false');
+
+const name = document.createElement('span');
+
+name.className = 'suggestion-name';
+
+name.textContent = plant.hindiName || plant.english || plant.latin || 'Plant';
+
+option.appendChild(name);
+
+const subtitle = document.createElement('span');
+
+subtitle.className = 'suggestion-sub';
+
+subtitle.textContent = [plant.english,plant.latin].filter(Boolean).join(' · ');
+
+option.appendChild(subtitle);
+
+option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+
+option.addEventListener('click', function () { selectSuggestion(index); });
+
+suggestionsBox.appendChild(option);
+
+});
+
+}
+
+suggestionsBox.classList.add('open');
+
+input.setAttribute('aria-expanded','true');
+
+}
+
+
+
+function setActiveSuggestion(index) {
+
+if (!suggestions.length) return;
+
+activeSuggestion = (index + suggestions.length) % suggestions.length;
+
+Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+
+const active = i === activeSuggestion;
+
+option.classList.toggle('active',active);
+
+option.setAttribute('aria-selected',active ? 'true' : 'false');
+
+});
+
+input.setAttribute('aria-activedescendant','plant-suggestion-' + activeSuggestion);
+
+}
+
+
+
+function selectSuggestion(index) {
+
+const plant = suggestions[index];
+
+if (!plant) return;
+
+input.value = plant.hindiName || plant.english || plant.latin || '';
+
+closeSuggestions();
+
+displayResults([plant]);
+
+}
+
+
+
+function displayResults(matches) {
+
+results.replaceChildren();
+
+if (!matches.length) {
+
+status.textContent = 'No matching plant found. Try another spelling or search term.';
+
+const empty = document.createElement('div');
+
+empty.className = 'empty';
+
+empty.textContent = 'No plant matched that search. Try another name or detail.';
+
+results.appendChild(empty);
+
+return;
+
+}
+
+status.textContent = matches.length === 1 ? '1 plant found.' : matches.length + ' plants found.';
+
+matches.forEach(function (plant) {
+
+const card = document.createElement('article'); card.className = 'plant-card';
+
+const heading = document.createElement('div'); heading.className = 'plant-head';
+
+const nameBlock = document.createElement('div');
+
+addText(nameBlock,'h2',plant.hindiName || plant.english || 'Plant');
+
+addText(nameBlock,'p',plant.latin,'latin');
+
+heading.appendChild(nameBlock);
+
+addText(heading,'span','No. ' + (plant.id || '—'),'plant-id');
+
+card.appendChild(heading);
+
+const details = document.createElement('dl'); details.className = 'details';
+
+fieldLabels.forEach(function (entry) {
+
+const key = entry[0], label = entry[1], value = plant[key];
+
+if (!value) return;
+
+const item = document.createElement('div'); item.className = 'detail';
+
+addText(item,'dt',label);
+
+addText(item,'dd',String(value));
+
+details.appendChild(item);
+
+});
+
+card.appendChild(details);
+
+results.appendChild(card);
+
+});
+
+}
+
+
+
+form.addEventListener('submit',function (event) {
+
+event.preventDefault();
+
+const terms = normalize(input.value).split(' ').filter(Boolean);
+
+if (!terms.length) return;
+
+closeSuggestions();
+
+button.disabled = true;
+
+status.textContent = 'Searching…';
+
+displayResults(plants.filter(function (plant) { return matchesQuery(plant,terms); }));
+
+button.disabled = false;
+
+});
+
+
+
+input.addEventListener('input',function () {
+
+results.replaceChildren();
+
+if (!input.value.trim()) {
+
+closeSuggestions();
+
+status.textContent = plants.length ? 'Start typing to see matching plants.' : 'Loading plant records…';
+
+return;
+
+}
+
+showSuggestions();
+
+status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search to check this term.';
+
+});
+
+
+
+input.addEventListener('keydown',function (event) {
+
+if (event.key === 'ArrowDown' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion + 1); }
+
+else if (event.key === 'ArrowUp' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1); }
+
+else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) { event.preventDefault(); selectSuggestion(activeSuggestion); }
+
+else if (event.key === 'Escape') closeSuggestions();
+
+});
+
+
+
+document.addEventListener('click',function (event) {
+
+if (!form.contains(event.target)) closeSuggestions();
+
+});
+
+
+
+google.script.run.withSuccessHandler(function (data) {
+
+plants = Array.isArray(data) ? data : [];
+
+status.textContent = plants.length ? 'Start typing to see matching plants.' : 'No plant records are available.';
+
+}).withFailureHandler(function () {
+
+status.textContent = 'Could not load plant records. Please check the Apps Script data function.';
+
+}).getDrugPlants();
+
+</script>
+
+</body>
+
+</html> Change in the HTML in the same way that you did for Arasa. But remember there's one issue. When we go to mobile screen, the search thing becomes small and the search button becomes so big. But in normal, like on laptop, it is fine, but in mobile it is little different. The search thing where we type, it become very thin and the search button become very big. Just try to correct that thing. Please give me a new HTML for that.
+
+Here is the updated Dravyaguna Plant Search HTML for GitHub (no google.script.run, ready for your plant data via getDrugPlants() or window.DRUG_PLANTS / window.PLANTS), styled in the Pragya · GAVC TVM Hub gold-and-white theme and responsive across mobile, tablet, and laptop screens.
+
+On mobile (max-width: 640px), .search-row stays side-by-side with flex: 1; min-width: 0; on .search-input and a compact flex: none; width: auto; min-width: 78px; on .search-button (and flex-direction: row kept even on narrow screens so the button never expands full-width or squeezes the input).
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pragya · GAVC TVM Hub | Dravyaguna Plant Search</title>
+  <style>
+    :root {
+      --bg-page: #fcfaf5;
+      --bg-glow-gold: rgba(212, 175, 55, 0.14);
+      --bg-glow-warm: rgba(184, 134, 11, 0.08);
+      --surface: #ffffff;
+      --surface-soft: #fdfbf6;
+      --surface-pill: #faf6ec;
+      --ink: #231f1a;
+      --ink-body: #3f382e;
+      --muted: #766b5a;
+      --gold: #b88a28;
+      --gold-bright: #cfa038;
+      --gold-dark: #8c6514;
+      --gold-tint: #f8f1df;
+      --line: #eadec3;
+      --line-strong: #dcc899;
+      --shadow-card: 0 12px 32px rgba(140, 101, 20, 0.07);
+      --shadow-float: 0 16px 36px rgba(140, 101, 20, 0.12);
+      --focus-ring: rgba(207, 160, 56, 0.28);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    .app {
+      min-height: 100dvh;
+      width: 100%;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 0%, var(--bg-glow-gold), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 90% 100%, var(--bg-glow-warm), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      box-shadow: 0 0 0 3px var(--gold-tint);
+      flex: none;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold-dark);
+      background: var(--gold-tint);
+      border: 1px solid var(--line);
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font: 500 clamp(28px, 4.8vw, 44px) / 1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(13px, 1.8vw, 15px);
+      line-height: 1.5;
+    }
+
+    .search-card,
+    .plant-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-card {
+      position: relative;
+      z-index: 10;
+      padding: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-soft) 100%);
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 50px;
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface-pill);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: #968976;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .search-button {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 104px;
+      height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--gold-dark);
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      font: 700 13px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(140, 101, 20, 0.2);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .search-button:hover {
+      filter: brightness(0.96);
+    }
+
+    .search-button:active {
+      transform: scale(0.99);
+    }
+
+    .search-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: none;
+      max-height: min(400px, 56dvh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+    }
+
+    .suggestions.open {
+      display: block;
+    }
+
+    .suggestion {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .suggestion:hover,
+    .suggestion.active {
+      background: var(--gold-tint);
+    }
+
+    .suggestion-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-empty {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      min-height: 22px;
+      margin: 16px 4px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .plant-card {
+      padding: 22px 24px;
+    }
+
+    .plant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plant-head > div:first-child {
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font: 500 clamp(20px, 2.8vw, 25px) / 1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .latin {
+      margin: 4px 0 0;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
+
+    .plant-id {
+      flex: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--gold-dark);
+      background: var(--gold-tint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      margin: 16px 0 0;
+    }
+
+    .detail {
+      min-width: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f4ede0;
+    }
+
+    dt {
+      color: var(--gold-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 5px 0 0;
+      color: var(--ink-body);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .empty {
+      padding: 22px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      color: var(--muted);
+      background: var(--surface);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Tablet & wide screen refinements */
+    @media (min-width: 768px) {
+      .app {
+        padding: 32px 28px 48px;
+      }
+      .search-card {
+        padding: 16px 18px;
+      }
+      .search-input {
+        height: 52px;
+        font-size: 15px;
+      }
+      .search-button {
+        height: 52px;
+      }
+    }
+
+    /* Mobile layout: keep input wide and button compact on one row */
+    @media (max-width: 640px) {
+      .app {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(14px, env(safe-area-inset-right))
+          max(28px, env(safe-area-inset-bottom))
+          max(14px, env(safe-area-inset-left));
+      }
+      .masthead {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+      }
+      .brand {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+      }
+      .search-card {
+        padding: 10px;
+        border-radius: 18px;
+      }
+      .search-row {
+        flex-direction: row;
+        gap: 8px;
+      }
+      .search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 16px;
+      }
+      .search-button {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 76px;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 12px;
+      }
+      .suggestions {
+        max-height: 48dvh;
+        border-radius: 16px;
+      }
+      .plant-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Pragya · GAVC TVM Hub</span>
+        </div>
+        <div class="brand-sub">Academic Reference</div>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <span class="eyebrow">Pragya · Dravyaguna Reference</span>
+        <h1 id="pageTitle">Dravyaguna Plant Search</h1>
+        <p class="lead">Search plants by name, Sanskrit/Hindi/Latin/English terms, Rasa, Guna, Virya, Vipaka, Karma, and Prayoga.</p>
+      </section>
+
+      <section class="search-card" aria-label="Search plants">
+        <form id="searchForm" autocomplete="off">
+          <div class="search-row">
+            <input id="query" class="search-input" type="search" enterkeyhint="search" role="combobox" aria-label="Search plant records" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Search plant name, Rasa, Guna, Karma, Prayoga…" required>
+            <button id="searchButton" class="search-button" type="submit">Search</button>
+          </div>
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Plant suggestions"></div>
+        </form>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">Loading plant records…</p>
+      <section id="results" class="results" aria-label="Search results"></section>
+
+      <footer class="footer">
+        <span>Pragya Academic Group · GAVC Thiruvananthapuram</span>
+        <span>Dravyaguna Study Archive</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       PASTE YOUR PLANT SCRIPT BELOW (e.g., `function getDrugPlants() { return [...]; }`
+       or `window.DRUG_PLANTS = [...];`).
+       ========================================================================= */
+
+    const fieldLabels = [
+      ['karma','Karma'], ['family','Family'], ['synonyms','Synonyms'], ['english','English name'],
+      ['morphology','Morphology'], ['constituents','Chemical constituents'], ['guna','Guna'],
+      ['rasa','Rasa'], ['vipaka','Vipaka'], ['virya','Virya'], ['indications','Amayika prayoga'],
+      ['formulations','Vishishta yoga'], ['dose','Dose'], ['partUsed','Prayoganga']
+    ];
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('query');
+    const button = document.getElementById('searchButton');
+    const status = document.getElementById('status');
+    const results = document.getElementById('results');
+    const suggestionsBox = document.getElementById('suggestions');
+    let plants = [];
+    let suggestions = [];
+    let activeSuggestion = -1;
+
+    function normalize(value) {
+      return String(value || '').normalize('NFC').toLocaleLowerCase()
+        .replace(/[.,;:()\[\]{}\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    const devConsonants = {
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'ny',
+      'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+      'क़':'q','ख़':'kh','ग़':'gh','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f'
+    };
+    const devVowels = {'अ':'a','आ':'aa','इ':'i','ई':'ii','उ':'u','ऊ':'uu','ऋ':'ri','ॠ':'rii','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+    const devSigns = {'ा':'aa','ि':'i','ी':'ii','ु':'u','ू':'uu','ृ':'ri','ॄ':'rii','े':'e','ै':'ai','ो':'o','ौ':'au'};
+
+    function transliterateHindi(value) {
+      const chars = Array.from(String(value || '').normalize('NFC'));
+      let result = '';
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (Object.prototype.hasOwnProperty.call(devConsonants, ch)) {
+          result += devConsonants[ch];
+          if (chars[i + 1] === '्') { i++; continue; }
+          if (Object.prototype.hasOwnProperty.call(devSigns, chars[i + 1])) { result += devSigns[chars[++i]]; continue; }
+          if (chars[i + 1] === '़') i++;
+          result += 'a';
+        } else if (Object.prototype.hasOwnProperty.call(devVowels, ch)) result += devVowels[ch];
+        else if (Object.prototype.hasOwnProperty.call(devSigns, ch)) result += devSigns[ch];
+        else if (ch === 'ं' || ch === 'ँ') result += 'n';
+        else if (ch === 'ः') result += 'h';
+        else if (ch === '़' || ch === '्') { /* handled with the preceding letter */ }
+        else if (ch === '।' || ch === '॥') result += ' ';
+        else result += ch;
+      }
+      return result;
+    }
+
+    function searchText(plant) {
+      const values = Object.keys(plant || {}).map(function (key) { return plant[key]; })
+        .filter(function (value) { return value !== null && value !== undefined; })
+        .map(String);
+      const romanized = values.map(function (value) {
+        const full = transliterateHindi(value).toLocaleLowerCase();
+        const shortVowels = full.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u');
+        return [full, shortVowels, full.replace(/v/g, 'w'), shortVowels.replace(/v/g, 'w'), full.replace(/ksh/g, 'x'), shortVowels.replace(/ksh/g, 'x')].join(' ');
+      });
+      return values.concat(romanized).join(' ');
+    }
+
+    function matchesQuery(plant, terms) {
+      const text = normalize(searchText(plant));
+      return terms.every(function (term) { return text.includes(term); });
+    }
+
+    function addText(parent, tagName, value, className) {
+      const node = document.createElement(tagName);
+      if (className) node.className = className;
+      node.textContent = value || '—';
+      parent.appendChild(node);
+      return node;
+    }
+
+    function closeSuggestions() {
+      suggestionsBox.classList.remove('open');
+      suggestionsBox.replaceChildren();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      activeSuggestion = -1;
+    }
+
+    function showSuggestions() {
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      suggestionsBox.replaceChildren();
+      suggestions = [];
+      activeSuggestion = -1;
+      if (!terms.length || !plants.length) { closeSuggestions(); return; }
+
+      suggestions = plants.filter(function (plant) { return matchesQuery(plant, terms); }).slice(0, 8);
+      if (!suggestions.length) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'No suggestions found';
+        suggestionsBox.appendChild(empty);
+      } else {
+        suggestions.forEach(function (plant, index) {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'suggestion';
+          option.id = 'plant-suggestion-' + index;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+          const name = document.createElement('span');
+          name.className = 'suggestion-name';
+          name.textContent = plant.hindiName || plant.english || plant.latin || 'Plant';
+          option.appendChild(name);
+          const subtitle = document.createElement('span');
+          subtitle.className = 'suggestion-sub';
+          subtitle.textContent = [plant.english, plant.latin].filter(Boolean).join(' · ');
+          option.appendChild(subtitle);
+          option.addEventListener('mousedown', function (event) { event.preventDefault(); });
+          option.addEventListener('click', function () { selectSuggestion(index); });
+          suggestionsBox.appendChild(option);
+        });
+      }
+      suggestionsBox.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function setActiveSuggestion(index) {
+      if (!suggestions.length) return;
+      activeSuggestion = (index + suggestions.length) % suggestions.length;
+      Array.from(suggestionsBox.querySelectorAll('.suggestion')).forEach(function (option, i) {
+        const active = i === activeSuggestion;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      input.setAttribute('aria-activedescendant', 'plant-suggestion-' + activeSuggestion);
+    }
+
+    function selectSuggestion(index) {
+      const plant = suggestions[index];
+      if (!plant) return;
+      input.value = plant.hindiName || plant.english || plant.latin || '';
+      input.blur();
+      closeSuggestions();
+      displayResults([plant]);
+    }
+
+    function displayResults(matches) {
+      results.replaceChildren();
+      if (!matches.length) {
+        status.textContent = 'No matching plant found. Try another spelling or search term.';
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No plant matched that search. Try another name or detail.';
+        results.appendChild(empty);
+        return;
+      }
+      status.textContent = matches.length === 1 ? '1 plant found.' : matches.length + ' plants found.';
+      matches.forEach(function (plant) {
+        const card = document.createElement('article');
+        card.className = 'plant-card';
+        const heading = document.createElement('div');
+        heading.className = 'plant-head';
+        const nameBlock = document.createElement('div');
+        addText(nameBlock, 'h2', plant.hindiName || plant.english || 'Plant');
+        addText(nameBlock, 'p', plant.latin, 'latin');
+        heading.appendChild(nameBlock);
+        addText(heading, 'span', 'No. ' + (plant.id || '—'), 'plant-id');
+        card.appendChild(heading);
+        const details = document.createElement('dl');
+        details.className = 'details';
+        fieldLabels.forEach(function (entry) {
+          const key = entry[0], label = entry[1], value = plant[key];
+          if (!value) return;
+          const item = document.createElement('div');
+          item.className = 'detail';
+          addText(item, 'dt', label);
+          addText(item, 'dd', String(value));
+          details.appendChild(item);
+        });
+        card.appendChild(details);
+        results.appendChild(card);
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      if (!terms.length) return;
+      input.blur();
+      closeSuggestions();
+      button.disabled = true;
+      status.textContent = 'Searching…';
+      displayResults(plants.filter(function (plant) { return matchesQuery(plant, terms); }));
+      button.disabled = false;
+    });
+
+    input.addEventListener('input', function () {
+      results.replaceChildren();
+      if (!input.value.trim()) {
+        closeSuggestions();
+        status.textContent = plants.length ? 'Start typing to see matching plants.' : 'No plant records loaded yet — paste your script data to populate records.';
+        return;
+      }
+      showSuggestions();
+      status.textContent = suggestions.length ? 'Choose a suggestion or press Search.' : 'Keep typing or press Search to check this term.';
+    });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion + 1); }
+      else if (event.key === 'ArrowUp' && suggestions.length) { event.preventDefault(); setActiveSuggestion(activeSuggestion <= 0 ? suggestions.length - 1 : activeSuggestion - 1); }
+      else if (event.key === 'Enter' && activeSuggestion >= 0 && suggestions.length) { event.preventDefault(); selectSuggestion(activeSuggestion); }
+      else if (event.key === 'Escape') closeSuggestions();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!form.contains(event.target)) closeSuggestions();
+    });
+
+    function loadPlantRecords() {
+      try {
+        if (typeof getDrugPlants === 'function') {
+          return getDrugPlants();
+        }
+        if (Array.isArray(window.DRUG_PLANTS)) {
+          return window.DRUG_PLANTS;
+        }
+        if (Array.isArray(window.PLANTS)) {
+          return window.PLANTS;
+        }
+      } catch (err) {
+        console.error('Error loading plant records:', err);
+      }
+      return [];
+    }
+
+    plants = Array.isArray(loadPlantRecords()) ? loadPlantRecords() : [];
+    status.textContent = plants.length
+      ? 'Start typing to see matching plants.'
+      : 'No plant records loaded yet — paste your script data to populate records.';
+  </script>
+</body>
+</html>
+Paste your getDrugPlants() function (starting right from function getDrugPlants() { ... }, without doGet) where the comment PASTE YOUR PLANT SCRIPT BELOW sits, and you're set for GitHub.
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>PRAJÑA · GAVC TVM ACADEMIC CLUB | Rasa Formulation Search</title>
+
+<style>
+
+:root {
+
+--bg-page: #fcfaf5;
+
+--bg-glow-gold: rgba(212, 175, 55, 0.14);
+
+--bg-glow-warm: rgba(184, 134, 11, 0.08);
+
+--surface: #ffffff;
+
+--surface-soft: #fdfbf6;
+
+--surface-pill: #faf6ec;
+
+--ink: #231f1a;
+
+--ink-body: #3f382e;
+
+--muted: #766b5a;
+
+--gold: #b88a28;
+
+--gold-bright: #cfa038;
+
+--gold-dark: #8c6514;
+
+--gold-tint: #f8f1df;
+
+--gold-tint-hover: #f2e5c4;
+
+--line: #eadec3;
+
+--line-strong: #dcc899;
+
+--shadow-card: 0 12px 32px rgba(140, 101, 20, 0.07);
+
+--shadow-float: 0 16px 36px rgba(140, 101, 20, 0.12);
+
+--focus-ring: rgba(207, 160, 56, 0.28);
+
+color-scheme: light;
+
+}
+
+
+
+*, *::before, *::after {
+
+box-sizing: border-box;
+
+}
+
+
+
+html {
+
+min-height: 100%;
+
+-webkit-text-size-adjust: 100%;
+
+overflow-x: hidden;
+
+}
+
+
+
+body {
+
+margin: 0;
+
+min-height: 100dvh;
+
+font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Devanagari", sans-serif;
+
+color: var(--ink);
+
+background-color: var(--bg-page);
+
+overflow-x: hidden;
+
+}
+
+
+
+.app {
+
+min-height: 100dvh;
+
+width: 100%;
+
+padding:
+
+max(20px, env(safe-area-inset-top))
+
+max(20px, env(safe-area-inset-right))
+
+max(36px, env(safe-area-inset-bottom))
+
+max(20px, env(safe-area-inset-left));
+
+background:
+
+radial-gradient(ellipse 70% 45% at 15% 0%, var(--bg-glow-gold), transparent 65%),
+
+radial-gradient(ellipse 65% 40% at 90% 100%, var(--bg-glow-warm), transparent 60%),
+
+linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+
+}
+
+
+
+.shell {
+
+width: 100%;
+
+max-width: 980px;
+
+margin: 0 auto;
+
+}
+
+
+
+.masthead {
+
+display: flex;
+
+flex-wrap: wrap;
+
+justify-content: space-between;
+
+align-items: center;
+
+gap: 10px 16px;
+
+padding-bottom: 14px;
+
+margin-bottom: 24px;
+
+border-bottom: 1px solid var(--line);
+
+}
+
+
+
+.brand {
+
+display: inline-flex;
+
+align-items: center;
+
+gap: 10px;
+
+color: var(--gold-dark);
+
+font-size: 12px;
+
+font-weight: 800;
+
+letter-spacing: 0.16em;
+
+text-transform: uppercase;
+
+}
+
+
+
+.brand-mark {
+
+width: 9px;
+
+height: 9px;
+
+border-radius: 999px;
+
+background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+
+box-shadow: 0 0 0 3px var(--gold-tint);
+
+flex: none;
+
+}
+
+
+
+.brand-sub {
+
+color: var(--muted);
+
+font-size: 11px;
+
+font-weight: 600;
+
+letter-spacing: 0.08em;
+
+text-transform: uppercase;
+
+}
+
+
+
+.hero {
+
+margin-bottom: 20px;
+
+}
+
+
+
+.eyebrow {
+
+display: inline-block;
+
+color: var(--gold-dark);
+
+background: var(--gold-tint);
+
+border: 1px solid var(--line);
+
+padding: 4px 11px;
+
+border-radius: 999px;
+
+text-transform: uppercase;
+
+font-size: 10px;
+
+letter-spacing: 0.16em;
+
+font-weight: 700;
+
+}
+
+
+
+h1 {
+
+margin: 10px 0 6px;
+
+font: 500 clamp(28px, 4.8vw, 44px) / 1.12 Georgia, "Times New Roman", serif;
+
+letter-spacing: -0.025em;
+
+color: var(--ink);
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+.lead {
+
+margin: 0;
+
+color: var(--muted);
+
+font-size: clamp(13px, 1.8vw, 15px);
+
+line-height: 1.5;
+
+}
+
+
+
+.search-card,
+
+.item-card {
+
+border: 1px solid var(--line);
+
+background: var(--surface);
+
+border-radius: 20px;
+
+box-shadow: var(--shadow-card);
+
+}
+
+
+
+.search-card {
+
+position: relative;
+
+z-index: 10;
+
+padding: 14px;
+
+background: linear-gradient(180deg, #ffffff 0%, var(--surface-soft) 100%);
+
+}
+
+
+
+.search-row {
+
+display: flex;
+
+gap: 10px;
+
+align-items: center;
+
+}
+
+
+
+.search-input {
+
+flex: 1;
+
+min-width: 0;
+
+height: 50px;
+
+padding: 0 18px;
+
+border: 1px solid var(--line-strong);
+
+border-radius: 999px;
+
+color: var(--ink);
+
+background: var(--surface-pill);
+
+font: inherit;
+
+font-size: 15px;
+
+transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+-webkit-appearance: none;
+
+}
+
+
+
+.search-input::placeholder {
+
+color: #968976;
+
+}
+
+
+
+.search-input:focus {
+
+outline: none;
+
+background: #ffffff;
+
+border-color: var(--gold);
+
+box-shadow: 0 0 0 4px var(--focus-ring);
+
+}
+
+
+
+.search-button {
+
+flex: none;
+
+min-width: 112px;
+
+height: 50px;
+
+padding: 0 22px;
+
+border: 1px solid var(--gold-dark);
+
+border-radius: 999px;
+
+color: #ffffff;
+
+background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+
+font: 700 13px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+letter-spacing: 0.04em;
+
+text-transform: uppercase;
+
+cursor: pointer;
+
+box-shadow: 0 6px 18px rgba(140, 101, 20, 0.2);
+
+transition: transform 0.12s ease, filter 0.15s ease;
+
+touch-action: manipulation;
+
+}
+
+
+
+.search-button:hover {
+
+filter: brightness(0.96);
+
+}
+
+
+
+.search-button:active {
+
+transform: scale(0.99);
+
+}
+
+
+
+.search-button:disabled {
+
+opacity: 0.6;
+
+cursor: wait;
+
+}
+
+
+
+.suggestions {
+
+position: absolute;
+
+top: calc(100% + 8px);
+
+left: 0;
+
+right: 0;
+
+z-index: 30;
+
+display: none;
+
+max-height: min(400px, 56dvh);
+
+overflow-y: auto;
+
+-webkit-overflow-scrolling: touch;
+
+padding: 8px;
+
+border: 1px solid var(--line-strong);
+
+border-radius: 18px;
+
+background: var(--surface);
+
+box-shadow: var(--shadow-float);
+
+}
+
+
+
+.suggestions.open {
+
+display: block;
+
+}
+
+
+
+.suggestion {
+
+display: block;
+
+width: 100%;
+
+min-height: 48px;
+
+padding: 10px 14px;
+
+border: 0;
+
+border-radius: 12px;
+
+color: var(--ink);
+
+background: transparent;
+
+text-align: left;
+
+cursor: pointer;
+
+transition: background-color 0.12s ease;
+
+touch-action: manipulation;
+
+}
+
+
+
+.suggestion:hover,
+
+.suggestion.active {
+
+background: var(--gold-tint);
+
+}
+
+
+
+.suggestion-name {
+
+display: block;
+
+font-size: 14px;
+
+font-weight: 700;
+
+color: var(--ink);
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+.suggestion-sub {
+
+display: block;
+
+margin-top: 3px;
+
+color: var(--muted);
+
+font-size: 12px;
+
+line-height: 1.4;
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+.suggestion-tag {
+
+display: inline-block;
+
+margin-top: 6px;
+
+margin-right: 5px;
+
+padding: 2px 9px;
+
+border-radius: 999px;
+
+border: 1px solid var(--line);
+
+background: var(--surface-pill);
+
+color: var(--gold-dark);
+
+font-size: 10px;
+
+font-weight: 700;
+
+letter-spacing: 0.05em;
+
+text-transform: uppercase;
+
+}
+
+
+
+.suggestion-empty {
+
+padding: 12px 14px;
+
+color: var(--muted);
+
+font-size: 13px;
+
+}
+
+
+
+.status {
+
+min-height: 22px;
+
+margin: 16px 4px 12px;
+
+color: var(--muted);
+
+font-size: 13px;
+
+line-height: 1.45;
+
+}
+
+
+
+.results {
+
+display: grid;
+
+grid-template-columns: 1fr;
+
+gap: 16px;
+
+}
+
+
+
+.item-card {
+
+padding: 22px 24px;
+
+}
+
+
+
+.item-head {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: flex-start;
+
+gap: 12px;
+
+padding-bottom: 14px;
+
+border-bottom: 1px solid var(--line);
+
+}
+
+
+
+.item-head > div:first-child {
+
+min-width: 0;
+
+}
+
+
+
+h2 {
+
+margin: 0;
+
+font: 500 clamp(20px, 2.8vw, 25px) / 1.25 Georgia, "Times New Roman", serif;
+
+letter-spacing: -0.02em;
+
+color: var(--ink);
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+.subhead {
+
+margin: 5px 0 0;
+
+color: var(--gold-dark);
+
+font-size: 12px;
+
+font-weight: 600;
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+.details {
+
+display: grid;
+
+grid-template-columns: repeat(2, minmax(0, 1fr));
+
+gap: 14px 24px;
+
+margin: 16px 0 0;
+
+}
+
+
+
+.detail {
+
+min-width: 0;
+
+padding-bottom: 10px;
+
+border-bottom: 1px solid #f4ede0;
+
+}
+
+
+
+dt {
+
+color: var(--gold-dark);
+
+font-size: 10px;
+
+font-weight: 800;
+
+letter-spacing: 0.08em;
+
+text-transform: uppercase;
+
+}
+
+
+
+dd {
+
+margin: 5px 0 0;
+
+color: var(--ink-body);
+
+font-size: 14px;
+
+line-height: 1.6;
+
+white-space: pre-wrap;
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+dd.is-missing {
+
+color: #9e9280;
+
+font-style: italic;
+
+}
+
+
+
+.empty {
+
+padding: 22px;
+
+border: 1px dashed var(--line-strong);
+
+border-radius: 18px;
+
+color: var(--muted);
+
+background: var(--surface);
+
+text-align: center;
+
+font-size: 13px;
+
+}
+
+
+
+.footer {
+
+margin-top: 32px;
+
+padding-top: 14px;
+
+border-top: 1px solid var(--line);
+
+display: flex;
+
+flex-wrap: wrap;
+
+justify-content: space-between;
+
+gap: 8px 16px;
+
+color: var(--muted);
+
+font-size: 12px;
+
+}
+
+
+
+/* Tablet & wide screen refinements */
+
+@media (min-width: 768px) {
+
+.app {
+
+padding: 32px 28px 48px;
+
+}
+
+.search-card {
+
+padding: 16px 18px;
+
+}
+
+.search-input {
+
+height: 52px;
+
+font-size: 15px;
+
+}
+
+.search-button {
+
+height: 52px;
+
+}
+
+}
+
+
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+
+.app {
+
+padding:
+
+max(16px, env(safe-area-inset-top))
+
+max(14px, env(safe-area-inset-right))
+
+max(28px, env(safe-area-inset-bottom))
+
+max(14px, env(safe-area-inset-left));
+
+}
+
+.masthead {
+
+margin-bottom: 18px;
+
+padding-bottom: 12px;
+
+}
+
+.brand {
+
+font-size: 11px;
+
+letter-spacing: 0.13em;
+
+}
+
+.search-card {
+
+padding: 12px;
+
+border-radius: 18px;
+
+}
+
+.search-row {
+
+gap: 8px;
+
+}
+
+.search-input {
+
+height: 46px;
+
+padding: 0 15px;
+
+font-size: 16px;
+
+}
+
+.search-button {
+
+min-width: 88px;
+
+height: 46px;
+
+padding: 0 14px;
+
+font-size: 12px;
+
+}
+
+.suggestions {
+
+max-height: 48dvh;
+
+border-radius: 16px;
+
+}
+
+.item-card {
+
+padding: 16px;
+
+border-radius: 18px;
+
+}
+
+.details {
+
+grid-template-columns: 1fr;
+
+gap: 12px;
+
+}
+
+}
+
+
+
+@media (max-width: 360px) {
+
+.search-row {
+
+flex-direction: column;
+
+align-items: stretch;
+
+}
+
+.search-button {
+
+width: 100%;
+
+}
+
+} I told you about the search bar issue, na? So, do this correction in this code that I'm sending it and give me the code so I'll put it directly and replace this new code with the old code.
+
+Here is your updated PRAJÑA · GAVC TVM ACADEMIC CLUB Rasa Formulation Search HTML with the mobile search bar and button layout fixed so the typing box stays wide and the button stays compact on a single row even on narrow screens.
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PRAJÑA · GAVC TVM ACADEMIC CLUB | Rasa Formulation Search</title>
+  <style>
+    :root {
+      --bg-page: #fcfaf5;
+      --bg-glow-gold: rgba(212, 175, 55, 0.14);
+      --bg-glow-warm: rgba(184, 134, 11, 0.08);
+      --surface: #ffffff;
+      --surface-soft: #fdfbf6;
+      --surface-pill: #faf6ec;
+      --ink: #231f1a;
+      --ink-body: #3f382e;
+      --muted: #766b5a;
+      --gold: #b88a28;
+      --gold-bright: #cfa038;
+      --gold-dark: #8c6514;
+      --gold-tint: #f8f1df;
+      --gold-tint-hover: #f2e5c4;
+      --line: #eadec3;
+      --line-strong: #dcc899;
+      --shadow-card: 0 12px 32px rgba(140, 101, 20, 0.07);
+      --shadow-float: 0 16px 36px rgba(140, 101, 20, 0.12);
+      --focus-ring: rgba(207, 160, 56, 0.28);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    .app {
+      min-height: 100dvh;
+      width: 100%;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 70% 45% at 15% 0%, var(--bg-glow-gold), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 90% 100%, var(--bg-glow-warm), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      box-shadow: 0 0 0 3px var(--gold-tint);
+      flex: none;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold-dark);
+      background: var(--gold-tint);
+      border: 1px solid var(--line);
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font: 500 clamp(28px, 4.8vw, 44px) / 1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(13px, 1.8vw, 15px);
+      line-height: 1.5;
+    }
+
+    .search-card,
+    .item-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-card {
+      position: relative;
+      z-index: 10;
+      padding: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--surface-soft) 100%);
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 50px;
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface-pill);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: #968976;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .search-button {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 104px;
+      height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--gold-dark);
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      font: 700 13px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(140, 101, 20, 0.2);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .search-button:hover {
+      filter: brightness(0.96);
+    }
+
+    .search-button:active {
+      transform: scale(0.99);
+    }
+
+    .search-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: none;
+      max-height: min(400px, 56dvh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-float);
+    }
+
+    .suggestions.open {
+      display: block;
+    }
+
+    .suggestion {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .suggestion:hover,
+    .suggestion.active {
+      background: var(--gold-tint);
+    }
+
+    .suggestion-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .suggestion-tag {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-pill);
+      color: var(--gold-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .suggestion-empty {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      min-height: 22px;
+      margin: 16px 4px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .item-card {
+      padding: 22px 24px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .item-head > div:first-child {
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font: 500 clamp(20px, 2.8vw, 25px) / 1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .subhead {
+      margin: 5px 0 0;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      margin: 16px 0 0;
+    }
+
+    .detail {
+      min-width: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f4ede0;
+    }
+
+    dt {
+      color: var(--gold-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 5px 0 0;
+      color: var(--ink-body);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    dd.is-missing {
+      color: #9e9280;
+      font-style: italic;
+    }
+
+    .empty {
+      padding: 22px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      color: var(--muted);
+      background: var(--surface);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Tablet & wide screen refinements */
+    @media (min-width: 768px) {
+      .app {
+        padding: 32px 28px 48px;
+      }
+      .search-card {
+        padding: 16px 18px;
+      }
+      .search-input {
+        height: 52px;
+        font-size: 15px;
+      }
+      .search-button {
+        height: 52px;
+      }
+    }
+
+    /* Mobile layout: keep input wide and button compact on one row */
+    @media (max-width: 640px) {
+      .app {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(14px, env(safe-area-inset-right))
+          max(28px, env(safe-area-inset-bottom))
+          max(14px, env(safe-area-inset-left));
+      }
+      .masthead {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+      }
+      .brand {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+      }
+      .search-card {
+        padding: 10px;
+        border-radius: 18px;
+      }
+      .search-row {
+        flex-direction: row;
+        gap: 8px;
+      }
+      .search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 16px;
+      }
+      .search-button {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 76px;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 12px;
+      }
+      .suggestions {
+        max-height: 48dvh;
+        border-radius: 16px;
+      }
+      .item-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .details {
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
     }
   </style>
